@@ -149,8 +149,12 @@ def botao_google():
 
     argumentos = dict(
         name="Continue with Google",
+        # Sem "/index.html" no final: no Streamlit Cloud esse sufixo
+        # trava a janela do Google. Dá para forçar outro endereço com
+        # GOOGLE_REDIRECT_URI nos secrets.
         redirect_uri=(
-            f"{APP_URL}/component/streamlit_oauth.authorize_button/index.html"
+            str(st.secrets.get("GOOGLE_REDIRECT_URI", "")).strip()
+            or f"{APP_URL}/component/streamlit_oauth.authorize_button"
         ),
         scope="openid email profile",
         key="speaker_google_login",
@@ -4026,7 +4030,13 @@ def sintetizar_voz(texto, voz):
             },
             timeout=40
         )
-        resposta.raise_for_status()
+        if resposta.status_code >= 400:
+            # Mostra o motivo que a Groq informou (ex.: termos não aceitos)
+            raise RuntimeError(
+                f"HTTP {resposta.status_code} · voice '{voz}' · "
+                f"{resposta.text[:400]}"
+            )
+
         arquivos.append(resposta.content)
 
     return juntar_wavs(arquivos)
@@ -4053,6 +4063,12 @@ def desenhar_ouvir(indice, texto):
 
     if indice is None or st.session_state.get("tts_indisponivel"):
         botao_voz_navegador()
+
+        motivo = st.session_state.get("tts_motivo")
+
+        if motivo and indice is not None:
+            st.caption(f"Natural voice unavailable. {motivo}")
+
         return
 
     if st.session_state.get("ouvindo") != indice:
@@ -4086,6 +4102,7 @@ def desenhar_ouvir(indice, texto):
         # Sem voz natural (limite da Groq, modelo indisponível...):
         # usa a voz do navegador pelo resto da sessão
         st.session_state.tts_indisponivel = True
+        st.session_state.tts_motivo = str(erro)
         st.session_state.last_error = f"Voice: {erro}"
         botao_voz_navegador()
         return
