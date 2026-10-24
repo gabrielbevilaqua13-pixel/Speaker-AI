@@ -2742,6 +2742,12 @@ def dica_para_html(dica):
         r"<strong>\1</strong>",
         seguro
     )
+    # O modelo às vezes usa um asterisco só (*palavra*): também vira destaque
+    seguro = re.sub(
+        r"(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])",
+        r"<strong>\1</strong>",
+        seguro
+    )
     return seguro.replace("\n", "<br>")
 
 
@@ -3055,6 +3061,8 @@ def desenhar_revisao():
             '</div>',
             unsafe_allow_html=True
         )
+
+        st.markdown('<div style="height: 14px;"></div>', unsafe_allow_html=True)
 
         col_a, col_b = st.columns(2)
 
