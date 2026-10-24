@@ -1,0 +1,7 @@
+streamlit>=1.40
+groq
+supabase
+tzdata
+streamlit-oauth
+httpx-oauth
+httpx
