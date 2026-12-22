@@ -186,8 +186,8 @@ MIN_PASSWORD_CHARS = 8
 
 FUSO_BRASIL = ZoneInfo("America/Sao_Paulo")
 
-AVATAR_USER = "👤"
-AVATAR_AI = "🎓"
+AVATAR_USER = "user"
+AVATAR_AI = "assistant"
 AVATAR_VOICE = "🎙️"
 
 
@@ -1750,6 +1750,102 @@ header[data-testid=stHeader]{pointer-events:none!important}header[data-testid=st
 .stApp .goal{min-width:98px}
 .stApp .streak-text,.stApp .goal-text{font-size:13px}
 }
+:root{--bg:#0b1221;--surface:#132036;--surface-2:#18283d;--border:#2a3c53;--border-strong:#435671;--text:#f6f9ff;--text-muted:#bdcbdf;--gold:#78e5ca;--gold-soft:#95f4dd;--content-width:1080px}
+.stApp{background:radial-gradient(ellipse 70% 550px at 10% -160px,#173247,transparent),#0b1221!important}
+.stApp .block-container{padding-top:1rem}
+.brand-header{margin:0!important}
+.brand-logo{filter:none}.brand-logo path{stroke:#89ecd6}
+.brand-title{font-size:25px!important}
+.stApp button,.stApp [role=tab],.stApp a{touch-action:manipulation}
+.stApp button:focus-visible{outline:3px solid #89ecd6!important}
+.stApp button [data-testid=stIconMaterial],.stApp button [data-testid=stIconMaterial] span{color:inherit!important}
+.stApp .st-key-toolbar button,.stApp .st-key-chatmenu button,.stApp .st-key-voltar_inicio button,.stApp [data-testid=stPopover] button{border-radius:12px!important;min-height:43px!important;background:#16253b!important;border:1px solid #354963!important;color:white!important;box-shadow:none!important}
+.stApp .st-key-toolbar button p,.stApp [data-testid=stPopover] button p{color:#e4edfa!important;font-size:15px!important}
+.stApp .st-key-toolbar [data-testid=stHorizontalBlock],.stApp .st-key-chatmenu [data-testid=stHorizontalBlock]{flex-wrap:nowrap!important;gap:8px!important;align-items:center}
+.stApp .st-key-toolbar [data-testid=stHorizontalBlock]>div,.stApp .st-key-chatmenu [data-testid=stHorizontalBlock]>div{min-width:0!important;flex-basis:0!important}
+.stApp .st-key-navmain button{border-color:transparent!important;background:transparent!important}
+.stApp .st-key-navmain button[kind=primary],.stApp .st-key-navmain button[data-testid=stBaseButton-primary]{background:#183c40!important;border-color:#36746d!important}
+.stApp .st-key-navmain button[kind=primary] p{color:#95f4dd!important}
+.stApp .st-key-toolbar button:hover,.stApp [data-testid=stPopover] button:hover{background:#253c54!important}
+[data-testid=stPopoverBody],[data-testid=stPopoverBody]>div{background:#142239!important;color:#f1f6ff!important;border-radius:16px}
+[data-testid=stPopoverBody] :is(p,label,small,pre,span){color:#e4edfa!important}
+[data-testid=stPopoverBody] button{background:#21354c!important;border-color:#486179!important}
+[data-testid=stPopoverBody] button[aria-pressed=true]{background:#2a645d!important}
+.studio-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stApp h1.studio-title,.stApp h2.library-title{color:#f6f9ff;font-weight:700;letter-spacing:-.035em;padding:0;line-height:1.2}
+.stApp h1.studio-title{font-size:clamp(29px,4vw,38px)!important}
+.stApp h2.library-title{font-size:25px!important;margin:14px 0 6px}
+.studio-copy,.studio-balance{color:#b8c9df;font-size:15px;line-height:1.5}
+.studio-copy{margin-bottom:18px}
+.stApp .st-key-choices button,.stApp .st-key-retomar button{border-radius:20px!important;box-shadow:none!important;min-height:124px;display:flex;justify-content:flex-start!important;gap:18px;text-align:left!important;padding:21px!important;border:1px solid #45677f!important;background:linear-gradient(112deg,#203658,#273254)!important}
+.stApp .st-key-livre button{background:linear-gradient(112deg,#8ce9d4,#61d7c0)!important;border-color:#8ce9d4!important;color:#0a2a2b!important}
+.stApp .st-key-choices button p,.stApp .st-key-retomar button p{color:#d2e0f6!important;font-size:16px!important;text-align:left;font-weight:400!important;line-height:1.45}
+.stApp .st-key-choices button strong{display:block;color:#fff;font-size:23px;letter-spacing:-.025em;line-height:1.3;margin-bottom:5px}
+.stApp .st-key-livre button :is(p,span,strong){color:#0d3434!important}
+.stApp .st-key-choices button [data-testid=stIconMaterial]{display:grid;place-items:center;font-size:30px!important;background:#ffffff22;width:52px;min-width:52px;height:52px;border-radius:17px}
+.stApp .st-key-livre button [data-testid=stIconMaterial]{background:#0b514b17}
+.stApp .st-key-choices button:hover,.stApp [class*="st-key-scenario_"] button:hover{filter:brightness(1.10);transform:translateY(-2px)!important}
+.stApp .st-key-retomar button{min-height:52px;padding:12px 18px!important;border-radius:14px!important;background:#173c40!important;border-color:#408b7c!important}
+.stApp [class*="st-key-scenario_"] button{border-radius:16px!important;min-height:94px;background:#142239!important;border-color:#2c405b!important;position:relative;gap:12px!important;padding:14px 26px 14px 14px!important}
+.stApp [class*="st-key-scenario_"] button:after{content:"";position:absolute;right:16px;top:calc(50% - 4px);width:7px;height:7px;border-right:2px solid #90a6bf;border-top:2px solid #90a6bf;transform:rotate(45deg)}
+.stApp [class*="st-key-scenario_"] button>div,.stApp .st-key-choices button>div{justify-content:flex-start!important;text-align:left!important;flex:1}
+.stApp [class*="st-key-scenario_"] button p{font-weight:400!important;width:100%}
+.stApp [class*="st-key-scenario_"] button strong{font-weight:650!important}
+.stApp [class*="st-key-lesson_"]{padding:22px;background:#142339;border:1px solid #344963;border-radius:18px}
+.lesson-label{font-weight:650;font-size:21px}.lesson-line{font-size:17px;color:#c5d4e8;margin:5px 0 16px}
+.stApp [class*="st-key-lesson_"] button,.stApp [data-testid=stFormSubmitButton]>button{background:#80e4ce!important;color:#113434!important;border:none!important;border-radius:12px!important}
+.stApp [class*="st-key-lesson_"] button :is(p,span){color:#113434!important}
+.stApp .sa-banner{background:linear-gradient(115deg,#15243c,#153a43);border-color:#2a4959}
+.stApp .sa-copy em,.stApp [role=tab][aria-selected=true] p{color:#86ebd4!important}
+.stApp [role=tab] .react-aria-SelectionIndicator{background:#86ebd4!important}
+.stApp .sa-wave i{background:linear-gradient(#a4b6ff,#85f4dc)}
+.stApp a.sa-jump{border-color:#68ceba;color:#98eed9!important}
+.stApp .st-key-trial .stButton button{justify-content:flex-start!important;text-align:left!important}
+.stApp .st-key-trial button [data-testid=stIconMaterial]{color:#91eddb!important}
+.stApp .st-key-trial .stButton button:hover{border-color:#7cdfcd!important}
+.stApp .st-key-access .stButton button p{color:#a9f1e2!important}
+.stApp [data-testid=stChatMessage]{padding:20px;border-radius:18px;border:1px solid #344761;background:#142339}
+.stApp [data-testid=stChatMessage]:has([data-testid=stChatMessageAvatarUser]){margin-left:8%;width:92%;background:#133b3d}
+.stApp [data-testid=stChatMessage] p{font-size:17px}
+.stApp [data-testid=stChatInput]{border:1px solid #547477!important;border-radius:20px!important}
+.stApp .app-footer{display:none}
+@media(max-width:700px){
+.stApp .block-container{padding:12px 14px 95px}
+.stApp .st-key-toolbar [data-testid=stHorizontalBlock]{gap:3px!important}
+.stApp .st-key-toolbar button{padding:5px 2px!important;min-width:0!important}
+.stApp .st-key-toolbar button p{font-size:13px!important;white-space:nowrap}
+.stApp .st-key-toolbar button [data-testid=stIconMaterial]{font-size:15px!important}
+.studio-head{margin:4px 0 12px;gap:4px}
+.stApp .st-key-choices button{min-height:90px!important;padding:16px!important;gap:12px}
+.stApp .st-key-choices button strong{font-size:20px;margin-bottom:2px}
+.stApp .st-key-choices button p{font-size:15px!important}
+.stApp [class*="st-key-scenario_"] button{min-height:80px}
+.stApp .st-key-choices button [data-testid=stIconMaterial]{width:42px;min-width:42px;height:42px;font-size:25px!important}
+.stApp .st-key-chatmenu button p{font-size:14px!important}
+.stApp .st-key-chatmenu button{padding:7px!important}
+.stApp .sa-copy h1{font-size:31px!important}
+}
+.stApp .st-key-toolbar [data-testid=stHorizontalBlock]>div:has(.st-key-navmain){flex-grow:3!important}
+.stApp .st-key-toolbar [data-testid=stHorizontalBlock]>div:has([data-testid=stPopover]){flex-grow:1!important}
+.stApp .st-key-toolbar{margin-top:14px;padding:6px 0 12px;border-bottom:1px solid #2d4054}
+.stApp .st-key-choices button>div{padding:0 22px!important;gap:16px!important;justify-content:flex-start!important}
+.stApp .st-key-choices button [data-testid=stIconMaterial]{margin-right:21px!important}
+.stApp .st-key-choices button{overflow:hidden}
+.stApp .st-key-choices button p{width:100%;white-space:normal}
+.stApp .st-key-choices button>div>div{width:auto!important;flex:1}
+.stApp .st-key-choices button>div>div:has([data-testid=stIconMaterial]){flex:0!important}
+.stApp .st-key-choices button strong{line-height:1.35}
+.stApp .st-key-choices button{min-height:126px}
+.stApp .st-key-choices button [data-testid=stIconMaterial]{flex-shrink:0!important}
+.stApp .st-key-choices button p{padding:0!important}
+@media(max-width:740px){
+.stApp .st-key-choices button>div{padding:0 14px!important;gap:8px!important}
+.stApp .st-key-choices button{min-height:96px}
+.stApp .st-key-choices button [data-testid=stIconMaterial]{margin-right:16px!important}
+.stApp .st-key-toolbar button p{font-size:14px!important}
+.stApp .st-key-toolbar{margin-top:8px}
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -2296,9 +2392,9 @@ def formulario_login():
         return
 
     st.markdown("""
-<div id="acesso" class="form-title">Acesse sua conta</div>
+<div id="acesso" class="form-title">Boas-vindas</div>
 <div class="form-sub">
-    Salve suas dicas e acompanhe seu progresso.
+    Entre ou crie uma conta para praticar.
 </div>
 """, unsafe_allow_html=True)
 
@@ -2408,7 +2504,7 @@ CENARIOS = {
 
 
 def demonstracao():
-    st.markdown('<div class="sa-heading">Teste uma conversa</div><div class="sa-sub">Escolha uma situação e responda sem criar conta.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sa-heading">Experimente sem cadastro</div><div class="sa-sub">Escolha uma situação e responda ao tutor.</div>', unsafe_allow_html=True)
     tema = st.radio("Cenário", list(CENARIOS), horizontal=True,
                     label_visibility="collapsed", key="demo_tema")
     st.session_state.tema_sugerido = tema
@@ -2417,7 +2513,7 @@ def demonstracao():
                 unsafe_allow_html=True)
     st.caption("Escolha a resposta mais natural.")
     for i, frase in enumerate(opcoes):
-        if st.button(frase, key=f"demo_{tema}_{i}", use_container_width=True):
+        if st.button(frase, key=f"demo_{tema}_{i}", icon=":material/chat_bubble_outline:", use_container_width=True):
             st.session_state.demo_resultado = (tema, i)
     resultado = st.session_state.get("demo_resultado")
     if resultado and resultado[0] == tema:
@@ -2460,7 +2556,7 @@ def tela_login():
         '<p>Pratique por voz ou texto com um tutor de IA. Receba correções durante a conversa e revise suas dicas no caderno.</p>'
         f'</div><div class="sa-wave" aria-hidden="true">{onda}</div></div>',
         unsafe_allow_html=True)
-    amostra, conta = st.columns([1.1, 1], gap="medium")
+    conta, amostra = st.columns([1, 1.1], gap="medium")
     with amostra, st.container(key="trial"):
         demonstracao()
     with conta, st.container(key="access"):
@@ -2472,7 +2568,7 @@ def tela_login():
     with st.expander("Como funciona o plano gratuito?"):
         st.write("Crie sua conta sem cartão. O saldo de mensagens aparece ao entrar e se renova à meia-noite, no horário de Brasília. A demonstração não usa seu saldo.")
     with st.expander("Preciso usar o microfone?"):
-        st.write("Você pode escrever ou gravar sua resposta. Para ouvir o tutor, toque em Listen. As dicas ficam no Caderno para revisão.")
+        st.write("Você pode escrever ou gravar sua resposta. Para ouvir o tutor, toque em Ouvir. As dicas ficam no Caderno para revisão.")
 
 
 def falha_ao_carregar_conta():
@@ -2614,33 +2710,18 @@ def desenhar_barra_conta(uso):
 
     restantes = max(uso["limite"] - uso["usadas"], 0)
     plano = "Pro" if uso["plano"] == "pro" else "Free"
-    email = html.escape(st.session_state.usuario["email"] or "")
 
-    try:
-        col_info, col_sair = st.columns(
-            [4, 1],
-            vertical_alignment="center"
-        )
-    except TypeError:
-        col_info, col_sair = st.columns([4, 1])
 
-    with col_info:
-        st.markdown(
-            '<div class="account-bar">'
-            f'<span class="account-email">{email}</span>'
-            f'<span class="account-usage">Plano {plano} · '
-            f'{restantes} de {uso["limite"]} mensagens disponíveis hoje</span>'
-            '</div>',
-            unsafe_allow_html=True
-        )
-
-    with col_sair:
-        st.button(
-            "Sair",
-            key="sair",
-            on_click=sair,
-            use_container_width=True
-        )
+    with st.container(key="toolbar"):
+        esquerda, direita = st.columns([3, 1], vertical_alignment="center")
+        with esquerda:
+            desenhar_navegacao()
+        with direita, st.popover("Conta", use_container_width=True):
+            st.write("**Minha conta**")
+            st.text(st.session_state.usuario["email"] or "")
+            st.caption(f"Plano {plano} · {restantes} de {uso['limite']} mensagens disponíveis hoje")
+            desenhar_progresso(carregar_progresso())
+            st.button("Sair da conta", key="sair", on_click=sair, use_container_width=True)
 
     if plano == "Free":
         oferta_pro(recolher=restantes > 0)
@@ -2653,11 +2734,11 @@ def desenhar_barra_conta(uso):
     if restantes == 0:
         st.markdown(
             '<div class="tip-card">'
-            '<div class="tip-label">DAILY LIMIT REACHED</div>'
+            '<div class="tip-label">LIMITE DIÁRIO ATINGIDO</div>'
             '<div class="tip-body">'
-            f'You have used all {uso["limite"]} messages for today. '
-            'Your limit resets at midnight (Brasília time). '
-            'Come back tomorrow to keep practicing.'
+            f'Você usou as {uso["limite"]} mensagens de hoje. '
+            'Seu saldo será renovado à meia-noite (horário de Brasília). '
+            'Enquanto isso, revise seu Caderno.'
             '</div>'
             '</div>',
             unsafe_allow_html=True
@@ -2750,6 +2831,7 @@ def processar_mensagem(
     st.session_state.last_error = None
     st.session_state.rolar = True
     if exibir:
+        st.session_state.assunto = exibir
         st.session_state.pop("guia_ativo", None)
 
     st.session_state.messages.append(
@@ -2764,6 +2846,7 @@ def processar_mensagem(
 
     # A resposta é gerada (em streaming) na hora de desenhar a conversa
     st.session_state.pendente = True
+    st.session_state.painel = "chat"
 
     return True
 
@@ -2844,9 +2927,9 @@ MAX_DICA_CHARS = 2000
 MAX_DICAS_NO_EXERCICIO = 5
 
 ROTULOS_PAGINA = {
-    "Practice": "Praticar",
+    "Practice": "Início",
     "Notebook": "Caderno",
-    "Test": "Nivelamento"
+    "Test": "Meu nível"
 }
 
 
@@ -2966,25 +3049,16 @@ def desenhar_navegacao():
     if st.session_state.get("pagina") not in ROTULOS_PAGINA:
         st.session_state.pagina = "Practice"
 
-    opcoes = list(ROTULOS_PAGINA.keys())
+    with st.container(key="navmain"):
+        for col, (pagina, nome) in zip(st.columns([1,1,1.23],gap="small"), ROTULOS_PAGINA.items()):
+            col.button(nome, key="nav_"+pagina, type="primary" if st.session_state.pagina == pagina else "secondary",
+                       on_click=abrir_pagina, args=(pagina,), use_container_width=True)
 
-    if hasattr(st, "segmented_control"):
-        st.segmented_control(
-            "Page",
-            opcoes,
-            key="pagina",
-            label_visibility="collapsed",
-            format_func=lambda nome: ROTULOS_PAGINA[nome]
-        )
-    else:
-        st.radio(
-            "Page",
-            opcoes,
-            key="pagina",
-            horizontal=True,
-            label_visibility="collapsed",
-            format_func=lambda nome: ROTULOS_PAGINA[nome]
-        )
+
+def abrir_pagina(pagina):
+    st.session_state.pagina = pagina
+    if pagina == "Practice":
+        st.session_state.painel = "inicio"
 
 
 INTERVALOS_REVISAO = [1, 3, 7, 14, 30]   # dias até a próxima revisão
@@ -3702,11 +3776,7 @@ if uso_atual is None:
 
 desenhar_barra_conta(uso_atual)
 
-desenhar_progresso(carregar_progresso())
 
-st.markdown('<div style="height: 10px;"></div>', unsafe_allow_html=True)
-
-desenhar_navegacao()
 
 # Restaura o nível guardado na conta (uma vez por login)
 if not st.session_state.get("nivel_carregado"):
@@ -3750,34 +3820,67 @@ if st.session_state.get("pagina") == "Notebook":
 # 9. BLOCOS DA PÁGINA
 # ==========================================
 
-def desenhar_hero():
-    temas = list(CENARIOS)
-    inicial = st.session_state.get("tema_sugerido", temas[0])
-    st.markdown('<div class="hero-eyebrow">CONVERSA EM TRÊS RODADAS</div>'
-                '<div class="section-title">O que você quer praticar hoje?</div>',
-                unsafe_allow_html=True)
-    tema = st.radio("Objetivo", temas, index=temas.index(inicial) if inicial in temas else 0,
-                    key="objetivo_pratica", horizontal=True, label_visibility="collapsed")
-    st.session_state.tema_sugerido = tema
-    objetivo, pedido = CENARIOS[tema][-2:]
+def abrir_painel(nome):
+    st.session_state.painel = nome
+
+
+def voltar():
+    st.button("Voltar ao início", key="voltar_inicio", on_click=abrir_painel,
+              args=("inicio",), icon=":material/arrow_back:")
+
+
+def escolher_pratica():
+    voltar()
+    st.markdown('<h1 class="studio-title">Prática guiada</h1>'
+                '<p class="studio-copy">Escolha uma situação. Após três respostas, o tutor destaca um ponto forte e uma frase para usar de novo.</p>', unsafe_allow_html=True)
+    for tema, dados in CENARIOS.items():
+        objetivo, pedido = dados[-2:]
+        with st.container(key="lesson_"+str(list(CENARIOS).index(tema))):
+            st.markdown(f'<div class="lesson-label">{objetivo}</div><div class="lesson-line">{dados[1]}</div>',unsafe_allow_html=True)
+            if st.button("Começar · "+tema, key="guia_"+tema, icon=":material/play_arrow:",
+                         disabled=uso_esgotado(), use_container_width=True):
+                instrucao = (pedido+" Start this English role-play with this question: "+dados[1]+
+                             " Ask only one question per turn. After three student answers, recap one strength and one reusable phrase.")
+                if iniciar_tema(instrucao, objetivo):
+                    st.session_state.guia_ativo = objetivo
+                st.rerun()
+    st.caption("Começar uma prática usa uma mensagem do saldo de hoje.")
+
+
+def iniciar_tema(pedido, nome):
+    # Preserve a conversa anterior se o saldo ou a conexão não permitirem o envio.
+    anterior = st.session_state.messages
+    st.session_state.messages = [mensagem_inicial()]
+    if processar_mensagem(pedido, exibir=nome):
+        return True
+    st.session_state.messages = anterior
+    return False
+
+
+def abrir_livre():
+    nova_conversa()
+    abrir_painel("chat")
+
+
+def inicio_pratica():
+    restante = max(0, uso_atual["limite"] - uso_atual["usadas"])
     nivel = st.session_state.get("nivel") or NIVEL_PADRAO
-    icone = ICONES_TOPICOS[{"Viagem": "Travel", "Trabalho": "Job interview", "Dia a dia": "Daily life"}[tema]]
-    st.markdown(
-        '<div class="sa-task"><div class="sa-symbol" aria-hidden="true">'
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
-        f'stroke-linecap="round" stroke-linejoin="round">{icone}</svg></div>'
-        f'<div><b>{objetivo}</b><p>{html.escape(nivel)} · Responda três vezes por voz ou texto para receber um resumo.</p></div></div>',
-        unsafe_allow_html=True
-    )
-    if st.button("Começar prática guiada", key="iniciar_guia", disabled=uso_esgotado(),
-                 use_container_width=True):
-        instrucao = (pedido + " Start the role-play in English now. Ask one short question at a time. "
-                     "After my third answer, recap one strength and one phrase I can reuse. "
-                     "Stay at my current English level.")
-        if processar_mensagem(instrucao, exibir=objetivo):
-            st.session_state.guia_ativo = objetivo
-        st.rerun()
-    st.caption("O início da prática usa uma mensagem do saldo diário.")
+    st.markdown('<div class="studio-head"><h1 class="studio-title">Vamos conversar?</h1>'
+                f'<div class="studio-balance">{restante} mensagens disponíveis hoje</div></div>', unsafe_allow_html=True)
+    if len(st.session_state.messages) > 1:
+        assunto = st.session_state.get("assunto", "Conversa livre")
+        st.button("Continuar · "+assunto, key="retomar", on_click=abrir_painel,
+                  args=("chat",), icon=":material/history:", use_container_width=True)
+        st.caption("Iniciar outra conversa substitui a atual. Suas dicas ficam no Caderno.")
+    with st.container(key="choices"):
+        livre, guiada = st.columns(2, gap="small")
+        livre.button("**Conversa livre** Fale ou escreva sobre qualquer assunto", icon=":material/mic:",
+                     key="livre", on_click=abrir_livre, disabled=uso_esgotado(), use_container_width=True)
+        guiada.button("**Prática guiada** Ensaie uma situação em três rodadas", icon=":material/route:",
+                      key="guiada", on_click=abrir_painel, args=("guia",), use_container_width=True)
+    with st.popover("Nível e voz · "+nivel, icon=":material/tune:"):
+        desenhar_controles()
+    desenhar_temas()
 
 
 # (nome, descrição curta, pedido enviado ao tutor)
@@ -3895,7 +3998,7 @@ def desenhar_controles():
     st.markdown("""
 <div class="section-title" style="margin-top: 28px;">Voz do tutor</div>
 <div class="section-description">
-    Escolha a voz usada ao tocar em Listen.
+    Escolha a voz usada ao tocar em Ouvir.
 </div>
 """, unsafe_allow_html=True)
 
@@ -3929,16 +4032,24 @@ def desenhar_temas():
         imagem = base64.b64encode(svg.encode()).decode()
         estilos.append(f'.st-key-scenario_{i}{{--tone:{fundo};--symbol:url(data:image/svg+xml;base64,{imagem})}}')
     st.markdown("<style>" + "".join(estilos) + "</style>", unsafe_allow_html=True)
-    st.markdown('<div class="sa-sub" style="padding-bottom:12px">Escolha um tema para começar. Cada conversa iniciada usa uma mensagem do saldo diário.</div>', unsafe_allow_html=True)
+    st.markdown('<h2 class="library-title">Conversar por tema</h2>'
+                '<div class="studio-copy">Escolha um cartão para o tutor fazer a primeira pergunta. Isso usa uma mensagem.</div>', unsafe_allow_html=True)
+    nomes = [
+        ("Dia a dia", "Rotina, família e lazer"), ("Viagens", "Aeroporto e hospedagem"),
+        ("Trabalho e estudos", "Reuniões e aulas"), ("Entrevista de emprego", "Experiência e objetivos"),
+        ("Restaurantes", "Pedidos e preferências"), ("Saúde e bem-estar", "Esportes, sono e hábitos"),
+        ("Tecnologia", "Aplicativos e dispositivos"), ("Cinema e música", "Filmes e artistas"),
+        ("Conhecer pessoas", "Apresentações e interesses")
+    ]
     for inicio in range(0, len(TOPICOS), 3):
         for i, coluna in enumerate(st.columns(3, gap="small"), start=inicio):
             if i >= len(TOPICOS):
                 break
             nome, descricao, pedido = TOPICOS[i]
             with coluna:
-                if st.button(f"**{nome}** {descricao}", key=f"scenario_{i}",
+                if st.button(f"**{nomes[i][0]}** {nomes[i][1]}", key=f"scenario_{i}",
                              use_container_width=True, disabled=uso_esgotado()):
-                    processar_mensagem(pedido, exibir=nome)
+                    iniciar_tema(pedido, nome)
                     st.rerun()
 
 
@@ -3975,6 +4086,8 @@ def nova_conversa():
     st.session_state.pendente = False
     st.session_state.rolar = False
     st.session_state.topo = True
+    st.session_state.painel = "inicio"
+    st.session_state.pop("assunto", None)
 
 
 def rolar_para_topo():
@@ -4147,7 +4260,7 @@ def desenhar_ouvir(indice, texto):
 
     if st.session_state.get("ouvindo") != indice:
         st.button(
-            "Listen",
+            "Ouvir", icon=":material/volume_up:",
             key=f"ouvir_{indice}",
             on_click=pedir_audio,
             args=(indice,)
@@ -4279,39 +4392,14 @@ def responder_em_streaming():
 
 def desenhar_conversa():
 
-    titulo_html = """
-<div class="section-title">Sua conversa</div>
-<div class="section-description">
-    Responda em inglês. As dicas do tutor ficam no Caderno.
-</div>
-"""
-
-    if len(st.session_state.messages) > 1:
-
-        try:
-            col_titulo, col_botao = st.columns(
-                [3, 1],
-                vertical_alignment="bottom"
-            )
-        except TypeError:
-            col_titulo, col_botao = st.columns([3, 1])
-
-        with col_titulo:
-            st.markdown(titulo_html, unsafe_allow_html=True)
-
-        with col_botao:
-            st.button(
-                "Nova conversa",
-                key="nova_conversa",
-                on_click=nova_conversa,
-                use_container_width=True
-            )
-
-    else:
-        st.markdown(titulo_html, unsafe_allow_html=True)
+    titulo = st.session_state.get("assunto", "Conversa livre")
+    st.markdown(f'<h1 class="studio-title">{html.escape(titulo)}</h1>', unsafe_allow_html=True)
+    st.caption("Responda em inglês por voz ou texto. Suas correções ficam no Caderno.")
 
     for indice_msg, mensagem in enumerate(st.session_state.messages):
 
+        if indice_msg == 0 and st.session_state.get("assunto"):
+            continue
         veio_da_voz = (
             mensagem["role"] == "user"
             and mensagem.get("origem") == "voice"
@@ -4340,11 +4428,11 @@ def desenhar_conversa():
 
             if mensagem.get("exibir"):
                 # Escolha de tópico: mostra só o nome, não o prompt interno
-                selo = "TOPIC"
+                selo = "PRÁTICA"
                 texto_aluno = mensagem["exibir"]
 
             elif veio_da_voz:
-                selo = "VOICE TRANSCRIPTION"
+                selo = "TRANSCRIÇÃO"
 
             if selo:
                 st.markdown(
@@ -4377,39 +4465,29 @@ def desenhar_conversa():
 # 12. MONTAGEM DA PÁGINA
 # ==========================================
 
-# Antes da primeira mensagem: apresentação, nível e tópicos em destaque.
-# Depois: a conversa sobe para o topo e os controles ficam recolhidos.
-conversa_iniciada = len(st.session_state.messages) > 1
+painel = st.session_state.get("painel", "inicio")
+if painel != "chat":
+    if painel == "guia":
+        escolher_pratica()
+    else:
+        inicio_pratica()
+    st.stop()
 
-if conversa_iniciada:
-
-    if st.session_state.get("guia_ativo"):
-        respostas = sum(m["role"] == "user" for m in st.session_state.messages) - 1
-        st.caption(st.session_state.guia_ativo + " · " + (
-            f"{respostas} de 3 respostas" if respostas < 3 else "Meta atingida · revise suas dicas no Caderno"
-        ))
-        st.progress(min(3, max(0, respostas)) / 3)
-    desenhar_conversa()
-
-    with st.expander("Ajustar nível, voz e tema", expanded=False):
+with st.container(key="chatmenu"):
+    esquerda, direita = st.columns(2, gap="small")
+    with esquerda:
+        voltar()
+    with direita, st.popover("Opções", icon=":material/tune:"):
         desenhar_controles()
-        desenhar_temas()
+        if st.button("Nova conversa", key="nova_conversa", icon=":material/add_comment:"):
+            nova_conversa()
+            st.rerun()
 
-else:
-
-    with st.container(key="modes"):
-        guia, assuntos = st.tabs(["Prática guiada", "Temas de conversa"])
-        with guia, st.container(key="sessionbox"):
-            desenhar_hero()
-        with assuntos:
-            desenhar_temas()
-    with st.expander("Ajustar nível e voz"):
-        desenhar_controles()
-
-
-    if st.session_state.topo:
-        st.session_state.topo = False
-        rolar_para_topo()
+if st.session_state.get("guia_ativo"):
+    respostas = sum(m["role"] == "user" for m in st.session_state.messages) - 1
+    st.caption(f"{respostas} de 3 respostas" if respostas < 3 else "Meta atingida · revise suas dicas no Caderno")
+    st.progress(min(3, max(0, respostas)) / 3)
+desenhar_conversa()
 
 
 # ==========================================
