@@ -498,13 +498,13 @@ button[kind="segmented_controlActive"] *,
     font-style: italic;
 }
 
-/* Botão "New conversation" compacto */
+/* Botão "Nova conversa" compacto */
 .st-key-nova_conversa .stButton > button {
     min-height: 40px;
     font-size: 13px;
 }
 
-/* Botão "Sign out" compacto */
+/* Botão "Sair" compacto */
 .st-key-sair .stButton > button {
     min-height: 40px;
     font-size: 13px;
@@ -1025,108 +1025,37 @@ button[data-baseweb="tab"]:hover p {
     color: var(--gold-soft) !important;
 }
 
-/* ---------- Cartões de tópico ---------- */
-:root { --tc-h: 112px; }
 
-.topic-card {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 14px;
-    row-gap: 2px;
-    align-content: center;
-    height: var(--tc-h);
-    box-sizing: border-box;
-    padding: 0 18px;
-    border-radius: 16px;
-    background: rgba(27, 37, 54, 0.72);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    animation: fx-rise .6s cubic-bezier(.2, .7, .2, 1) backwards;
-    transition: border-color .2s ease, background .2s ease,
-                box-shadow .2s ease, transform .2s ease;
-}
-
-.topic-icon {
-    grid-row: 1 / span 2;
-    align-self: center;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    color: var(--gold-soft);
-    background: rgba(201, 162, 75, 0.12);
-    border: 1px solid rgba(201, 162, 75, 0.28);
-    transition: background .2s ease, color .2s ease;
-}
-
-.topic-icon svg { width: 22px; height: 22px; }
-
-.topic-name {
-    align-self: end;
-    color: #FFFFFF !important;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.25;
-}
-
-.topic-desc {
-    align-self: start;
-    color: var(--text-muted) !important;
-    font-size: 12px;
-    line-height: 1.35;
-}
-
-.topic-card.off { opacity: .45; }
-
-/* O botão real cobre o cartão, invisível */
-[data-testid="stElementContainer"]:has(.topic-card) + [data-testid="stElementContainer"],
-.element-container:has(.topic-card) + .element-container {
-    position: relative;
-    z-index: 2;
-    margin-top: calc(-1 * var(--tc-h) - 1rem) !important;
-    height: var(--tc-h) !important;
-    margin-bottom: 14px !important;
-}
-
-[data-testid="stElementContainer"]:has(.topic-card) + [data-testid="stElementContainer"] button,
-.element-container:has(.topic-card) + .element-container button {
-    opacity: 0 !important;
-    height: var(--tc-h) !important;
-    min-height: var(--tc-h) !important;
-    width: 100% !important;
-    cursor: pointer;
-}
-
-[data-testid="stElementContainer"]:has(.topic-card):has(
-    + [data-testid="stElementContainer"] button:hover:not(:disabled)) .topic-card,
-.element-container:has(.topic-card):has(
-    + .element-container button:hover:not(:disabled)) .topic-card {
-    border-color: rgba(226, 193, 124, 0.55);
-    background: rgba(40, 54, 78, 0.85);
-    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.85),
-                0 0 0 1px rgba(201, 162, 75, 0.10);
-    transform: translateY(-3px);
-}
-
-[data-testid="stElementContainer"]:has(.topic-card):has(
-    + [data-testid="stElementContainer"] button:hover:not(:disabled)) .topic-icon,
-.element-container:has(.topic-card):has(
-    + .element-container button:hover:not(:disabled)) .topic-icon {
-    background: var(--gold);
-    color: #1a1608;
-}
-
-@media (max-width: 600px) {
-    :root { --tc-h: 92px; }
-    .topic-card { padding: 0 14px; grid-template-columns: 34px 1fr; }
-    .topic-icon { width: 34px; height: 34px; }
-}
-
-/* ---------- Teste de nível ---------- */
+.stApp .st-key-sessionbox{
+ background:radial-gradient(ellipse at 98% 5%,#174448 0,transparent 46%),linear-gradient(120deg,#192b44,#101e32);
+ border-color:#34516a!important}
+.st-key-sessionbox .hero-eyebrow{color:#92e9d7!important;font-size:12px;letter-spacing:.14em;margin-bottom:8px}
+.st-key-sessionbox .section-title{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+.st-key-sessionbox .sa-task{display:flex;gap:16px;align-items:center;padding:18px 0 20px}
+.sa-task .sa-symbol{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#faca7814;border:1px solid #faca7840;color:#ffda93}
+.sa-symbol svg{width:26px;height:26px}
+.sa-task b{display:block;font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#fff}
+.sa-task p{margin:4px 0 0;color:#c3d4e5!important;font-size:16px;line-height:1.5}
+.stApp [class*="st-key-scenario_"] button{
+ display:flex;justify-content:start;align-items:center;gap:14px;min-height:104px;text-align:left;
+ border:1px solid #304560!important;background:linear-gradient(115deg,#192b43,#142137)!important;
+ padding:15px!important;border-radius:16px!important;box-shadow:none!important}
+.stApp [class*="st-key-scenario_"] button:hover:not(:disabled){border-color:#77d8c7!important;transform:translateY(-2px)}
+.stApp [class*="st-key-scenario_"] button:before{content:"";flex:none;width:44px;height:44px;border-radius:14px;background:var(--tone) var(--symbol) center/24px 24px no-repeat}
+.stApp [class*="st-key-scenario_"] button p{font-size:14px!important;color:#c0cfe2!important;text-align:left;line-height:1.4;white-space:normal}
+.stApp [class*="st-key-scenario_"] button strong{display:block;color:#fff!important;font-size:17px;margin-bottom:3px}
+.stApp [data-testid="stTabs"] [role=tablist]{gap:18px}
+.stApp [data-testid="stTabs"] [role=tab] p{font-weight:600}
+.stApp .st-key-modes [role=tab] p{font-size:16px!important}
+.stApp .st-key-modes [role=tablist]{margin-bottom:12px}
+.stApp .st-key-modes [role=tab]{min-height:44px}
+.stApp .st-key-modes [data-testid="stTabPanel"]{padding-top:4px}
+@media(max-width:740px){
+.stApp [class*="st-key-scenario_"] button{min-height:78px}
+.stApp .st-key-modes [role=tab] p{font-size:14px!important}
+.stApp .st-key-modes [role=tablist]{gap:12px}
+.sa-task{align-items:flex-start!important;gap:12px!important}.sa-task .sa-symbol{width:40px;height:40px}
+.sa-task b{font-size:18px}.sa-task p{font-size:15px}}
 .test-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1711,6 +1640,116 @@ html {
     }
 }
 
+:root{--bg:#0b1220;--surface:#141f33;--surface-2:#18263c;--border:#293850;--border-strong:#41516a;--text:#f4f7ff;--text-muted:#b1bfd3;--gold:#f5c56e;--gold-soft:#ffda93;--content-width:1040px}
+.stApp{background:radial-gradient(ellipse at 80% -20%,#16374688,transparent 55%),#0b1220!important}
+#fx-bg,#fx-cursor{display:none}
+.stApp .block-container{padding-top:1.7rem}
+.brand-header{gap:11px;padding-bottom:0;border:0;margin-bottom:6px;animation:none}
+.brand-logo{height:44px;width:44px;animation:none}
+.brand-title,.form-title,.section-title,.test-title,.test-question,.test-result,.sa-heading{font-family:Inter,"Segoe UI",sans-serif!important;font-weight:700;letter-spacing:-.035em;line-height:1.22}
+.brand-title{font-size:25px}.brand-subtitle{letter-spacing:1.5px;font-size:11px;margin-top:3px}
+.sa-banner{display:flex;position:relative;overflow:hidden;align-items:center;padding:30px 36px;border:1px solid #345167;border-radius:24px;background:radial-gradient(ellipse at 100% 80%,#19504f,transparent 58%),linear-gradient(110deg,#182840,#102337);margin-bottom:8px}
+.sa-copy{position:relative;z-index:1;width:68%}
+.sa-copy h1{font-size:clamp(34px,4vw,48px)!important;font-weight:700;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;padding:0;margin-bottom:14px;color:white}
+.sa-copy em{color:#ffda93;font-style:normal}
+.sa-copy p{font-size:17px!important;line-height:1.55;color:#ced9e9!important;margin:0;max-width:530px}
+.sa-wave{display:flex;align-items:center;justify-content:space-between;gap:3px;width:29%;height:146px;position:absolute;right:4%;transform:rotate(-6deg)}
+.sa-wave i{display:block;flex:1;border-radius:8px;background:linear-gradient(#ffdc97,#77e4ce);box-shadow:0 0 16px #70e6d536}
+.sa-wave:before,.sa-wave:after{content:"";position:absolute;inset:-32% 5%;border-radius:50%;border:1px solid #88ebd825;pointer-events:none}
+.sa-wave:after{inset:-60% -9%}
+.st-key-trial,.st-key-access,.st-key-sessionbox{padding:clamp(17px,2vw,28px)!important;border:1px solid #30405a!important;border-radius:22px!important;background:linear-gradient(140deg,#16243a,#101c2f);box-shadow:0 12px 38px #0002}
+.sa-heading,.form-title{font-size:25px!important;margin:0 0 6px!important;color:#fff}
+.sa-sub,.form-sub,.section-description,.level-hint,.stApp [data-testid="stCaptionContainer"] p{font-size:15px!important;line-height:1.5!important;color:#b9c8dc!important;margin:0!important}
+.sa-scene,.sa-tip{background:#0c192c;border-radius:15px;padding:18px 20px;border:1px solid #30465d}
+.sa-scene small,.sa-tip small{display:block;font-size:14px;color:#8fe6d8;margin-bottom:6px;font-weight:600}
+.sa-scene strong,.sa-tip strong{font-size:19px;font-weight:600;line-height:1.4}
+.sa-tip{border-color:#38665e;background:#10302f}.sa-tip b{color:#ffdb9c}.sa-tip p{margin:8px 0 16px}
+.st-key-access [data-testid=stForm]{background:none;box-shadow:none;padding:0;border:0}
+.stApp [data-baseweb=tab-highlight]{background:#f6ca79}
+.stApp [data-baseweb=tab][aria-selected=true] p{color:#ffda93!important;font-weight:650}
+.stApp [data-baseweb=tab-border]{background:#34435b}
+.stApp [data-baseweb=input],.stApp [data-baseweb=input]>div,.stApp [data-baseweb=input] input,.stApp [data-baseweb=input] button{background:#0c1729!important;color:#edf4ff!important}
+.stApp [data-baseweb=input]{border:1px solid #42536d!important;min-height:45px}
+.stApp [data-baseweb=input]:focus-within{border-color:#ffd281!important}
+.stApp [data-baseweb=input] button svg{fill:#c7d4e8}
+.stApp [data-testid=stFormSubmitButton]>button,.st-key-iniciar_guia .stButton>button{background:#f7cc80!important;border:0!important;box-shadow:none!important;border-radius:12px!important;min-height:50px}
+.st-key-iniciar_guia .stButton>button p,.stApp [data-testid=stFormSubmitButton]>button p{color:#182235!important;font-size:16px!important;font-weight:700!important}
+.st-key-trial .stButton>button{justify-content:flex-start!important;padding:12px 16px!important;text-align:left;border-radius:13px;background:#1c2b43;border-color:#3c506b}
+.st-key-trial .stButton>button p{font-size:16px!important;line-height:1.45;text-align:left}
+.st-key-trial .stButton>button:hover{border-color:#7bdbca;background:#213f49}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup]{display:flex;gap:6px;flex-wrap:wrap}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup] label{position:relative;background:#101a2c;border:1px solid #394c66;border-radius:12px;min-height:42px;justify-content:center;margin:0;padding:7px 12px;cursor:pointer}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup] label>div:first-child{position:absolute;opacity:0;width:1px}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) label:has(input:checked){background:#163c40;border-color:#61c8ba}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) label:has(input:checked) p{color:#a0f2df!important}
+.stApp label:has(input:focus-visible),.stApp button:focus-visible{outline:2px solid #ffda93!important;outline-offset:3px}
+.stApp [data-testid=stExpander] details{background:#121f33;border:1px solid #314058;border-radius:14px}
+.stApp [data-testid=stExpander] summary{padding:13px 16px}
+.stApp [data-testid=stExpander] summary:hover{background:#1e304a}
+.stApp [data-testid=stExpander] summary p{font-size:16px!important}
+.stApp .section-title{font-size:24px;margin-top:12px}
+.st-key-sessionbox .section-title{margin-top:0}
+.st-key-sessionbox .preview-card{box-shadow:none;background:#0c192c;padding:18px;margin:0;border:1px solid #32455f}
+.st-key-sessionbox .preview-tutor{font-weight:650;font-size:20px}
+.st-key-sessionbox .preview-tip{font-size:16px;color:#d0dfed!important}
+.sa-questions{margin:20px 0 0;font-size:22px;font-weight:650}
+.stApp .progress-strip,.stApp .stat-card,.stApp .note-card,.stApp .test-card{background:#142239;border:1px solid #31415a}
+.stApp .account-bar{flex-wrap:wrap;gap:8px}
+.stApp .account-email{overflow-wrap:anywhere;max-width:100%}
+.stApp .account-usage,.stApp .goal-text,.stApp .stat-label,.stApp .topic-desc{font-size:14px}
+.stApp [data-testid=stChatMessage]{border-radius:18px;background:#15253d}
+.stApp [data-testid=stChatMessage]:has([data-testid=stChatMessageAvatarUser]){background:#113534;border-color:#376961}
+.stApp .tip-card{background:#28283a;border-color:#695538}
+.stApp .topic-card{background:#15253d}
+.stApp [data-testid=stButtonGroup]>div{flex-wrap:wrap}
+@media(max-width:760px){
+.stApp .block-container{padding:16px 15px 100px}
+.sa-banner{padding:22px 19px;border-radius:18px}
+.sa-copy{width:100%}.sa-copy h1{font-size:31px!important}.sa-copy p{font-size:16px!important}
+.sa-wave{display:none}.brand-header{margin-bottom:0}.brand-subtitle{display:none}
+.brand-title{font-size:22px}.brand-logo{width:36px;height:36px}
+.st-key-trial,.st-key-access,.st-key-sessionbox{padding:16px!important;border-radius:18px!important}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup] label{padding:6px 9px}
+.stApp [data-testid=stHorizontalBlock]:has(.st-key-trial){flex-direction:column!important}
+.stApp [data-testid=stHorizontalBlock]:has(.st-key-trial)>div{width:100%!important;flex:1 1 auto!important}
+.sa-heading,.form-title{font-size:22px!important}.sa-scene strong{font-size:18px}
+}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) label[data-testid=stRadioOption]>span+div>div:first-child:not([data-testid]){display:none}
+.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup] label{padding-inline:14px}
+.stApp [data-testid=stTextInputRootElement],.stApp [data-testid=stTextInputRootElement] button{background:#141f33!important;color:white!important}
+.stApp [data-testid=stTextInputRootElement]{border:1px solid #485b75!important;min-height:46px}
+.stApp [data-testid=stTextInputRootElement]:focus-within{border-color:#ffda93!important}
+.stApp [role=tab] .react-aria-SelectionIndicator{background:#ffda93!important}
+.stApp [role=tab][aria-selected=true] p{color:#ffda93!important}
+.stApp .sa-sub{margin:5px 0 14px!important}
+.stApp .st-key-trial [data-testid=stCaptionContainer] p,.stApp .st-key-trial .stCaption p{margin:12px 0 8px!important;color:#c6d2e4!important;font-size:15px!important}
+.stApp .st-key-trial .sa-scene{margin-bottom:12px}
+.stApp .st-key-trial .stButton button p{font-size:16px!important}
+.stApp .st-key-access [role=tab] p{font-size:15px!important}
+.stApp .brand-header{margin-bottom:12px}
+@media(max-width:480px){.stApp :is(.st-key-demo_tema,.st-key-objetivo_pratica) [role=radiogroup] label{padding-inline:9px}}
+header[data-testid=stHeader]{pointer-events:none!important}header[data-testid=stHeader] button{pointer-events:auto}
+.st-key-sessionbox .preview-card{margin:4px 0 16px;animation:none;transform:none!important}
+.st-key-sessionbox .preview-label{font-size:14px;letter-spacing:.04em}
+.st-key-sessionbox .preview-tip{padding:0;background:none;border:0;margin:8px 0 0;line-height:1.5}
+.st-key-sessionbox .section-title{margin-bottom:12px}
+.stApp [data-testid=stChatInput] button:not([data-testid=stChatInputSubmitButton]){color:#f7d795!important}
+.stApp [data-testid=stChatInput] textarea{color:#fff!important}
+.stApp [data-testid=stChatInput] textarea::placeholder{color:#c4d1e4!important}
+.stApp a.sa-jump{margin-left:auto;color:#ffda93!important;text-decoration:none;font-weight:600;padding:9px 18px;border:1px solid #846d49;border-radius:12px}#acesso{scroll-margin-top:60px}
+
+.stApp [class*="st-key-scenario_"] button>div{flex:1;min-width:0}
+.stApp [class*="st-key-scenario_"] button{justify-content:flex-start!important}
+.stApp .progress-strip{animation:none;transform:none!important}
+.stApp .week-dot{font-size:12px;letter-spacing:0}
+.stApp .st-key-sessionbox{background:radial-gradient(ellipse at 98% 5%,#174448,transparent 46%),linear-gradient(120deg,#192b44,#101e32)}
+.stApp [data-testid=stMainBlockContainer]{padding-bottom:8rem}
+@media(max-width:680px){
+.stApp .progress-strip{gap:14px;padding:15px}
+.stApp .week{order:3;justify-content:space-between;width:100%;gap:3px}
+.stApp .goal{min-width:98px}
+.stApp .streak-text,.stApp .goal-text{font-size:13px}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1942,6 +1981,7 @@ def mostrar_erro_conta(erro):
 
 
 def iniciar_sessao(usuario):
+    st.session_state.topo = True
     st.session_state.usuario = {
         "id": str(usuario.id),
         "email": usuario.email
@@ -2011,17 +2051,17 @@ def criar_conta(email, senha, confirmacao):
     email = email.strip()
 
     if not email or not senha:
-        st.error("Enter your email and a password.")
+        st.error("Informe seu e-mail e uma senha.")
         return
 
     if len(senha) < MIN_PASSWORD_CHARS:
         st.error(
-            f"Your password needs at least {MIN_PASSWORD_CHARS} characters."
+            f"A senha precisa ter pelo menos {MIN_PASSWORD_CHARS} caracteres."
         )
         return
 
     if senha != confirmacao:
-        st.error("The passwords do not match.")
+        st.error("As senhas precisam ser iguais.")
         return
 
     try:
@@ -2038,13 +2078,13 @@ def criar_conta(email, senha, confirmacao):
         st.rerun()
 
     st.success(
-        "Account created! Check your email to confirm it, "
-        "then come back and sign in."
+        "Conta criada! Confirme o cadastro pelo e-mail recebido "
+        "e volte para entrar."
     )
 
 
 def sair():
-    """Callback do botão Sign out: encerra a sessão e limpa tudo."""
+    """Callback do botão Sair: encerra a sessão e limpa tudo."""
 
     try:
         cliente_supabase().auth.sign_out()
@@ -2256,13 +2296,13 @@ def formulario_login():
         return
 
     st.markdown("""
-<div class="form-title">Welcome</div>
+<div id="acesso" class="form-title">Acesse sua conta</div>
 <div class="form-sub">
-    Sign in to practice English and keep your progress.
+    Salve suas dicas e acompanhe seu progresso.
 </div>
 """, unsafe_allow_html=True)
 
-    aba_entrar, aba_criar = st.tabs(["Sign in", "Create account"])
+    aba_entrar, aba_criar = st.tabs(["Entrar", "Criar conta grátis"])
 
     with aba_entrar:
         with st.form("form_entrar"):
@@ -2272,20 +2312,20 @@ def formulario_login():
                 placeholder="you@email.com"
             )
             senha = st.text_input(
-                "Password",
+                "Senha",
                 type="password",
                 key="entrar_senha",
-                placeholder="Your password"
+                placeholder="Sua senha"
             )
             enviado = st.form_submit_button(
-                "Sign in",
+                "Entrar",
                 use_container_width=True
             )
 
         # O botão vem logo abaixo do formulário, antes de qualquer
         # mensagem de erro, para sempre aparecer na tela.
         st.button(
-            "Forgot your password?",
+            "Esqueci minha senha",
             key="esqueci",
             on_click=comecar_recuperacao
         )
@@ -2301,19 +2341,19 @@ def formulario_login():
                 placeholder="you@email.com"
             )
             senha_nova = st.text_input(
-                f"Password (at least {MIN_PASSWORD_CHARS} characters)",
+                f"Senha (mínimo de {MIN_PASSWORD_CHARS} caracteres)",
                 type="password",
                 key="criar_senha",
-                placeholder="Choose a password"
+                placeholder="Escolha uma senha"
             )
             senha_confirma = st.text_input(
-                "Repeat the password",
+                "Confirme a senha",
                 type="password",
                 key="criar_confirma",
-                placeholder="Type it again"
+                placeholder="Digite novamente"
             )
             criado = st.form_submit_button(
-                "Create account",
+                "Criar conta grátis",
                 use_container_width=True
             )
 
@@ -2325,13 +2365,13 @@ def formulario_login():
     # token ao Python e então autentica o mesmo usuário no Supabase.
     if GOOGLE_OAUTH is not None:
         st.markdown(
-            '<div class="or-divider"><span>or</span></div>',
+            '<div class="or-divider"><span>ou</span></div>',
             unsafe_allow_html=True
         )
 
         st.markdown(
             '<div class="google-fake">' + GOOGLE_ICON_SVG
-            + '<span>Continue with Google</span></div>',
+            + '<span>Continuar com Google</span></div>',
             unsafe_allow_html=True
         )
 
@@ -2341,69 +2381,98 @@ def formulario_login():
             autenticar_com_google(resultado_google)
 
 
-def tela_login():
-    """Tela de entrada: proposta do produto à esquerda, formulário à direita."""
+# A demonstração é local. Nenhuma resposta chama a API ou consome a cota.
+CENARIOS = {
+    "Viagem": (
+        "No hotel", "Good evening! How can I help you?",
+        ("I have a reservation under Silva.", "I have a reserve under Silva."),
+        0, "Para uma reserva de hotel, use “reservation”. A expressão “under Silva” indica o nome da reserva.",
+        "Of course. Could I see your ID, please?",
+        "Fazer check-in em inglês", "Act as a hotel receptionist. Help me check in, ask about breakfast and request a late checkout."
+    ),
+    "Trabalho": (
+        "Na entrevista", "How long have you worked here?",
+        ("I work here since 2022.", "I’ve worked here since 2022."),
+        1, "O trabalho começou no passado e continua hoje. Use “I’ve worked” com “since” e o ano de início.",
+        "What do you enjoy most about your role?",
+        "Treinar uma entrevista", "Interview me about my work experience, a challenge I solved and my next career goal."
+    ),
+    "Dia a dia": (
+        "Entre amigos", "What did you do yesterday?",
+        ("I went to the market.", "I goed to the market."),
+        0, "O passado de “go” é “went”. Para contar o que fez ontem, diga “I went to the market”.",
+        "What did you buy there?",
+        "Contar como foi o dia", "Be a friend catching up with me. Ask about yesterday, where I went and what happened there."
+    )
+}
 
-    col_texto, col_form = st.columns([1.05, 1], gap="large")
 
-    with col_texto:
-        st.markdown("""
-<div class="login-eyebrow">YOUR ENGLISH JOURNEY</div>
-
-<div class="login-title">Speak English<br>with <em>confidence.</em></div>
-
-<p class="login-lead">
-    Practice real conversations with a patient tutor that
-    adapts to your level and corrects you as you go.
-</p>
-
-<div class="benefit">
-    <div class="benefit-icon">1</div>
-    <div>
-        <div class="benefit-title">Talk, don't just study</div>
-        <div class="benefit-text">Type or record your voice on any topic you like.</div>
-    </div>
-</div>
-
-<div class="benefit">
-    <div class="benefit-icon">2</div>
-    <div>
-        <div class="benefit-title">One clear correction at a time</div>
-        <div class="benefit-text">A Golden Tip after each reply, never a long lecture.</div>
-    </div>
-</div>
-
-<div class="benefit">
-    <div class="benefit-icon">3</div>
-    <div>
-        <div class="benefit-title">Free to start</div>
-        <div class="benefit-text">Create an account and practice today. No card needed.</div>
-    </div>
-</div>
-
-<div class="preview-card">
-    <div class="preview-label">A QUICK LOOK</div>
-    <div class="preview-user">I goed to the market yesterday.</div>
-    <div class="preview-tutor">
-        Sounds like a nice day! What did you buy at the market?
-    </div>
-    <div class="preview-tip">
-        <b>GOLDEN TIP</b><br>
-        Say <strong>went</strong>, not "goed". The verb "go" is irregular:
-        go, went, gone.
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-    with col_form:
-        formulario_login()
-
+def demonstracao():
+    st.markdown('<div class="sa-heading">Teste uma conversa</div><div class="sa-sub">Escolha uma situação e responda sem criar conta.</div>', unsafe_allow_html=True)
+    tema = st.radio("Cenário", list(CENARIOS), horizontal=True,
+                    label_visibility="collapsed", key="demo_tema")
+    st.session_state.tema_sugerido = tema
+    local, pergunta, opcoes, certa, explicacao, proxima, _, _ = CENARIOS[tema]
+    st.markdown(f'<div class="sa-scene"><small>{local}</small><strong>{pergunta}</strong></div>',
+                unsafe_allow_html=True)
+    st.caption("Escolha a resposta mais natural.")
+    for i, frase in enumerate(opcoes):
+        if st.button(frase, key=f"demo_{tema}_{i}", use_container_width=True):
+            st.session_state.demo_resultado = (tema, i)
+    resultado = st.session_state.get("demo_resultado")
+    if resultado and resultado[0] == tema:
+        titulo = "Muito bem!" if resultado[1] == certa else "Experimente assim"
         st.markdown(
-            '<div class="login-note">'
-            'Your progress stays saved to your account.'
-            '</div>',
+            f'<div class="sa-tip"><b>{titulo} · {opcoes[certa]}</b>'
+            f'<p>{explicacao}</p><small>O tutor continua</small><strong>{proxima}</strong></div>',
             unsafe_allow_html=True
         )
+        st.caption("Entre para praticar esse cenário com suas próprias palavras.")
+
+
+def oferta_pro(recolher=False):
+    """Exibe somente uma oferta definida pelo responsável pelo produto."""
+    from urllib.parse import urlsplit
+    url = str(st.secrets.get("SPEAKER_PRO_URL", "")).strip()
+    resumo = str(st.secrets.get("SPEAKER_PRO_OFFER", "")).strip()
+    try:
+        partes = urlsplit(url)
+        if partes.scheme != "https" or not partes.hostname or partes.username or not resumo:
+            return
+    except ValueError:
+        return
+    area = st.expander("Conheça o Speaker AI Pro") if recolher else st.container(border=True)
+    with area:
+        st.markdown("**Speaker AI Pro**")
+        st.text(resumo)
+        st.link_button("Conhecer o plano Pro", url, use_container_width=True)
+
+
+def tela_login():
+    if st.session_state.get("recuperacao"):
+        formulario_recuperacao()
+        return
+    onda = "".join(f'<i style="height:{h}%"></i>' for h in
+                   (6,12,21,15,9,20,43,65,46,25,12,19,41,73,95,70,42,21,12,30,54,71,45,23,13,21,35,19,10,6))
+    st.markdown(
+        '<div class="sa-banner"><div class="sa-copy">'
+        '<h1>Inglês para <em>conversas reais.</em></h1>'
+        '<p>Pratique por voz ou texto com um tutor de IA. Receba correções durante a conversa e revise suas dicas no caderno.</p>'
+        f'</div><div class="sa-wave" aria-hidden="true">{onda}</div></div>',
+        unsafe_allow_html=True)
+    amostra, conta = st.columns([1.1, 1], gap="medium")
+    with amostra, st.container(key="trial"):
+        demonstracao()
+    with conta, st.container(key="access"):
+        formulario_login()
+    oferta_pro()
+    st.markdown('<div class="sa-questions">Dúvidas frequentes</div>', unsafe_allow_html=True)
+    with st.expander("Preciso saber meu nível de inglês?"):
+        st.write("Você pode escolher um nível ou fazer o teste de nivelamento depois de entrar. O tutor adapta o vocabulário e as explicações.")
+    with st.expander("Como funciona o plano gratuito?"):
+        st.write("Crie sua conta sem cartão. O saldo de mensagens aparece ao entrar e se renova à meia-noite, no horário de Brasília. A demonstração não usa seu saldo.")
+    with st.expander("Preciso usar o microfone?"):
+        st.write("Você pode escrever ou gravar sua resposta. Para ouvir o tutor, toque em Listen. As dicas ficam no Caderno para revisão.")
 
 
 def falha_ao_carregar_conta():
@@ -2510,7 +2579,7 @@ def desenhar_progresso(p):
 
     for item in p.get("semana") or []:
         try:
-            letra = date.fromisoformat(str(item["dia"])).strftime("%a")[0]
+            letra = ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")[date.fromisoformat(str(item["dia"])).weekday()]
         except Exception:
             letra = ""
 
@@ -2518,14 +2587,14 @@ def desenhar_progresso(p):
         bolinhas += f'<span class="week-dot {classe}"><i></i>{letra}</span>'
 
     if bateu:
-        texto_meta = "Daily goal complete"
+        texto_meta = "Meta diária atingida"
     else:
-        texto_meta = f"{feito} of {META_DIARIA} today"
+        texto_meta = f"{feito} de {META_DIARIA} hoje"
 
     if sequencia == 1:
-        texto_seq = "1-day streak"
+        texto_seq = "1 dia de prática"
     else:
-        texto_seq = f"{sequencia}-day streak"
+        texto_seq = f"{sequencia} dias seguidos"
 
     st.markdown(
         '<div class="progress-strip">'
@@ -2559,19 +2628,22 @@ def desenhar_barra_conta(uso):
         st.markdown(
             '<div class="account-bar">'
             f'<span class="account-email">{email}</span>'
-            f'<span class="account-usage">{plano} plan · '
-            f'{restantes} of {uso["limite"]} messages left today</span>'
+            f'<span class="account-usage">Plano {plano} · '
+            f'{restantes} de {uso["limite"]} mensagens disponíveis hoje</span>'
             '</div>',
             unsafe_allow_html=True
         )
 
     with col_sair:
         st.button(
-            "Sign out",
+            "Sair",
             key="sair",
             on_click=sair,
             use_container_width=True
         )
+
+    if plano == "Free":
+        oferta_pro(recolher=restantes > 0)
 
     aviso = st.session_state.pop("aviso_conta", None)
 
@@ -2605,6 +2677,15 @@ def gerar_resposta_stream():
             "content": montar_instrucao()
         }
     ]
+
+    if st.session_state.get("guia_ativo"):
+        turnos = sum(m["role"] == "user" for m in st.session_state.messages) - 1
+        if turnos == 3:
+            historico[0]["content"] += (
+                "\nThis is the third student answer. Close the role-play now. "
+                "Give one concrete strength and one reusable English phrase "
+                "from this conversation before any Golden Tip."
+            )
 
     mensagens_recentes = st.session_state.messages[
         -MAX_HISTORY_MESSAGES:
@@ -2668,6 +2749,8 @@ def processar_mensagem(
 
     st.session_state.last_error = None
     st.session_state.rolar = True
+    if exibir:
+        st.session_state.pop("guia_ativo", None)
 
     st.session_state.messages.append(
         {
@@ -2761,9 +2844,9 @@ MAX_DICA_CHARS = 2000
 MAX_DICAS_NO_EXERCICIO = 5
 
 ROTULOS_PAGINA = {
-    "Practice": "Practice",
-    "Notebook": "My notebook",
-    "Test": "Level test"
+    "Practice": "Praticar",
+    "Notebook": "Caderno",
+    "Test": "Nivelamento"
 }
 
 
@@ -3564,15 +3647,14 @@ def desenhar_teste():
 # 8. CABEÇALHO DA MARCA
 # ==========================================
 
+atalho = '<a class="sa-jump" href="#acesso" target="_self">Entrar</a>' if "usuario" not in st.session_state and not st.session_state.get("recuperacao") else ""
 st.markdown("""
 <div class="brand-header">
     <div class="brand-logo-box"><svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Speaker AI"><path d="M10 6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-9 7v-7h-3a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" stroke="#C9A24B" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#E2C17C" stroke-width="3" stroke-linecap="round"><path d="M15 21v6"/><path d="M20.5 16v16"/><path d="M26 19v10"/><path d="M31.5 22v4"/></g></svg></div>
     <div>
         <div class="brand-title">Speaker AI</div>
-        <div class="brand-subtitle">PERSONAL LANGUAGE COACH</div>
     </div>
-</div>
-""", unsafe_allow_html=True)
+""" + atalho + "</div>", unsafe_allow_html=True)
 
 
 def ativar_efeitos():
@@ -3669,23 +3751,33 @@ if st.session_state.get("pagina") == "Notebook":
 # ==========================================
 
 def desenhar_hero():
-
-    st.markdown("""
-<div class="hero-eyebrow">YOUR ENGLISH JOURNEY</div>
-
-<div class="hero-title">A better way to<br>speak English.</div>
-
-<p class="hero-description">
-    Build confidence through meaningful conversations,
-    thoughtful feedback, and consistent practice.
-</p>
-
-<div class="feature-row">
-    <span class="feature-label">Natural conversation</span>
-    <span class="feature-label">Voice practice</span>
-    <span class="feature-label">Personal feedback</span>
-</div>
-""", unsafe_allow_html=True)
+    temas = list(CENARIOS)
+    inicial = st.session_state.get("tema_sugerido", temas[0])
+    st.markdown('<div class="hero-eyebrow">CONVERSA EM TRÊS RODADAS</div>'
+                '<div class="section-title">O que você quer praticar hoje?</div>',
+                unsafe_allow_html=True)
+    tema = st.radio("Objetivo", temas, index=temas.index(inicial) if inicial in temas else 0,
+                    key="objetivo_pratica", horizontal=True, label_visibility="collapsed")
+    st.session_state.tema_sugerido = tema
+    objetivo, pedido = CENARIOS[tema][-2:]
+    nivel = st.session_state.get("nivel") or NIVEL_PADRAO
+    icone = ICONES_TOPICOS[{"Viagem": "Travel", "Trabalho": "Job interview", "Dia a dia": "Daily life"}[tema]]
+    st.markdown(
+        '<div class="sa-task"><div class="sa-symbol" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        f'stroke-linecap="round" stroke-linejoin="round">{icone}</svg></div>'
+        f'<div><b>{objetivo}</b><p>{html.escape(nivel)} · Responda três vezes por voz ou texto para receber um resumo.</p></div></div>',
+        unsafe_allow_html=True
+    )
+    if st.button("Começar prática guiada", key="iniciar_guia", disabled=uso_esgotado(),
+                 use_container_width=True):
+        instrucao = (pedido + " Start the role-play in English now. Ask one short question at a time. "
+                     "After my third answer, recap one strength and one phrase I can reuse. "
+                     "Stay at my current English level.")
+        if processar_mensagem(instrucao, exibir=objetivo):
+            st.session_state.guia_ativo = objetivo
+        st.rerun()
+    st.caption("O início da prática usa uma mensagem do saldo diário.")
 
 
 # (nome, descrição curta, pedido enviado ao tutor)
@@ -3753,9 +3845,9 @@ def desenhar_controles():
 
     # ---------- Nível ----------
     st.markdown("""
-<div class="section-title">Your level</div>
+<div class="section-title">Seu nível</div>
 <div class="section-description">
-    Your tutor adapts vocabulary and explanations to your level.
+    O tutor adapta o vocabulário e as explicações ao seu nível.
 </div>
 """, unsafe_allow_html=True)
 
@@ -3794,16 +3886,16 @@ def desenhar_controles():
 
     if not st.session_state.get("nivel_testado"):
         st.button(
-            "Not sure? Take the 3-minute level test",
+            "Descobrir meu nível",
             key="abrir_teste",
             on_click=abrir_teste
         )
 
     # ---------- Voz do tutor ----------
     st.markdown("""
-<div class="section-title" style="margin-top: 28px;">Tutor voice</div>
+<div class="section-title" style="margin-top: 28px;">Voz do tutor</div>
 <div class="section-description">
-    Choose the voice you hear when you press Listen.
+    Escolha a voz usada ao tocar em Listen.
 </div>
 """, unsafe_allow_html=True)
 
@@ -3823,58 +3915,31 @@ def desenhar_controles():
             label_visibility="collapsed"
         )
 
-    # ---------- Tópicos ----------
-    st.markdown("""
-<div class="section-title">Start a conversation</div>
-<div class="section-description">
-    Choose a topic or write your own message below.
-</div>
-""", unsafe_allow_html=True)
 
-    escolhido = None
-    limite_acabou = uso_esgotado()
 
-    for inicio_linha in range(0, len(TOPICOS), 3):
-
-        colunas = st.columns(3, gap="medium")
-
-        for coluna, (nome, dica_curta, pedido) in zip(
-            colunas,
-            TOPICOS[inicio_linha:inicio_linha + 3]
-        ):
+def desenhar_temas():
+    """Botões nativos com ícones, acessíveis também pelo teclado."""
+    cores = [("#8FE5D1", "#163C40"), ("#FFD38B", "#3D3430"), ("#B8BEFF", "#2B3354")]
+    estilos = []
+    for i, (nome, _, _) in enumerate(TOPICOS):
+        cor, fundo = cores[(i + i // 3) % 3]
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+               f'stroke="{cor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+               f'{ICONES_TOPICOS[nome]}</svg>')
+        imagem = base64.b64encode(svg.encode()).decode()
+        estilos.append(f'.st-key-scenario_{i}{{--tone:{fundo};--symbol:url(data:image/svg+xml;base64,{imagem})}}')
+    st.markdown("<style>" + "".join(estilos) + "</style>", unsafe_allow_html=True)
+    st.markdown('<div class="sa-sub" style="padding-bottom:12px">Escolha um tema para começar. Cada conversa iniciada usa uma mensagem do saldo diário.</div>', unsafe_allow_html=True)
+    for inicio in range(0, len(TOPICOS), 3):
+        for i, coluna in enumerate(st.columns(3, gap="small"), start=inicio):
+            if i >= len(TOPICOS):
+                break
+            nome, descricao, pedido = TOPICOS[i]
             with coluna:
-                icone = ICONES_TOPICOS.get(
-                    nome, ICONES_TOPICOS["Meeting new people"]
-                )
-                desativado = " off" if limite_acabou else ""
-
-                # O cartão é desenhado aqui; o botão real fica invisível
-                # por cima dele e recebe o clique.
-                st.markdown(
-                    f'<div class="topic-card{desativado}">'
-                    '<span class="topic-icon">'
-                    '<svg viewBox="0 0 24 24" fill="none" '
-                    'stroke="currentColor" stroke-width="1.8" '
-                    'stroke-linecap="round" stroke-linejoin="round">'
-                    f'{icone}</svg></span>'
-                    f'<span class="topic-name">{html.escape(nome)}</span>'
-                    f'<span class="topic-desc">{html.escape(dica_curta)}</span>'
-                    '</div>',
-                    unsafe_allow_html=True
-                )
-
-                if st.button(
-                    nome,
-                    key=f"topico_{nome}",
-                    use_container_width=True,
-                    disabled=limite_acabou
-                ):
-                    escolhido = (nome, pedido)
-
-    if escolhido:
-        nome_topico, pedido_topico = escolhido
-        processar_mensagem(pedido_topico, exibir=nome_topico)
-        st.rerun()
+                if st.button(f"**{nome}** {descricao}", key=f"scenario_{i}",
+                             use_container_width=True, disabled=uso_esgotado()):
+                    processar_mensagem(pedido, exibir=nome)
+                    st.rerun()
 
 
 def rolar_para_ultima_mensagem():
@@ -3904,6 +3969,7 @@ def rolar_para_ultima_mensagem():
 def nova_conversa():
     """Callback do botão: volta ao estado inicial."""
 
+    st.session_state.pop("guia_ativo", None)
     st.session_state.messages = [mensagem_inicial()]
     st.session_state.last_error = None
     st.session_state.pendente = False
@@ -3922,7 +3988,7 @@ def rolar_para_topo():
                 var doc = window.parent.document;
                 var alvos = [
                     doc.querySelector('[data-testid="stMain"]'),
-                    doc.querySelector('section.main'),
+                    doc.querySelector('section.main'), doc.querySelector('.stMain'), doc.querySelector('[data-testid="stMainScrollToBottomContainer"]'),
                     doc.querySelector('[data-testid="stAppViewContainer"]')
                 ];
                 alvos.forEach(function (el) {
@@ -4214,9 +4280,9 @@ def responder_em_streaming():
 def desenhar_conversa():
 
     titulo_html = """
-<div class="section-title">Your conversation</div>
+<div class="section-title">Sua conversa</div>
 <div class="section-description">
-    Your tutor replies to what you mean first, then shares one Golden Tip.
+    Responda em inglês. As dicas do tutor ficam no Caderno.
 </div>
 """
 
@@ -4235,7 +4301,7 @@ def desenhar_conversa():
 
         with col_botao:
             st.button(
-                "New conversation",
+                "Nova conversa",
                 key="nova_conversa",
                 on_click=nova_conversa,
                 use_container_width=True
@@ -4317,16 +4383,29 @@ conversa_iniciada = len(st.session_state.messages) > 1
 
 if conversa_iniciada:
 
+    if st.session_state.get("guia_ativo"):
+        respostas = sum(m["role"] == "user" for m in st.session_state.messages) - 1
+        st.caption(st.session_state.guia_ativo + " · " + (
+            f"{respostas} de 3 respostas" if respostas < 3 else "Meta atingida · revise suas dicas no Caderno"
+        ))
+        st.progress(min(3, max(0, respostas)) / 3)
     desenhar_conversa()
 
-    with st.expander("Change level or topic", expanded=False):
+    with st.expander("Ajustar nível, voz e tema", expanded=False):
         desenhar_controles()
+        desenhar_temas()
 
 else:
 
-    desenhar_hero()
-    desenhar_controles()
-    desenhar_conversa()
+    with st.container(key="modes"):
+        guia, assuntos = st.tabs(["Prática guiada", "Temas de conversa"])
+        with guia, st.container(key="sessionbox"):
+            desenhar_hero()
+        with assuntos:
+            desenhar_temas()
+    with st.expander("Ajustar nível e voz"):
+        desenhar_controles()
+
 
     if st.session_state.topo:
         st.session_state.topo = False
@@ -4408,7 +4487,7 @@ def processar_audio(audio):
 # Com o limite do dia esgotado, a barra fica desativada.
 try:
     entrada = st.chat_input(
-        "Write or record your message in English...",
+        "Fale ou escreva em inglês…",
         accept_audio=True,
         disabled=uso_esgotado()
     )
@@ -4416,7 +4495,7 @@ try:
 
 except TypeError:
     entrada = st.chat_input(
-        "Write your message in English...",
+        "Escreva em inglês…",
         disabled=uso_esgotado()
     )
     voz_na_barra = False
