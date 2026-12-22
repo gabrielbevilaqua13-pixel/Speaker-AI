@@ -2011,17 +2011,17 @@ def criar_conta(email, senha, confirmacao):
     email = email.strip()
 
     if not email or not senha:
-        st.error("Enter your email and a password.")
+        st.error("Informe seu e-mail e uma senha.")
         return
 
     if len(senha) < MIN_PASSWORD_CHARS:
         st.error(
-            f"Your password needs at least {MIN_PASSWORD_CHARS} characters."
+            f"A senha precisa ter pelo menos {MIN_PASSWORD_CHARS} caracteres."
         )
         return
 
     if senha != confirmacao:
-        st.error("The passwords do not match.")
+        st.error("As senhas precisam ser iguais.")
         return
 
     try:
@@ -2038,8 +2038,8 @@ def criar_conta(email, senha, confirmacao):
         st.rerun()
 
     st.success(
-        "Account created! Check your email to confirm it, "
-        "then come back and sign in."
+        "Conta criada! Confirme o cadastro pelo e-mail recebido "
+        "e volte para entrar."
     )
 
 
@@ -2256,13 +2256,13 @@ def formulario_login():
         return
 
     st.markdown("""
-<div class="form-title">Welcome</div>
+<div class="form-title">Comece grátis</div>
 <div class="form-sub">
-    Sign in to practice English and keep your progress.
+    Sem cartão. Suas dicas e seu progresso ficam na sua conta.
 </div>
 """, unsafe_allow_html=True)
 
-    aba_entrar, aba_criar = st.tabs(["Sign in", "Create account"])
+    aba_entrar, aba_criar = st.tabs(["Entrar", "Criar conta grátis"])
 
     with aba_entrar:
         with st.form("form_entrar"):
@@ -2272,20 +2272,20 @@ def formulario_login():
                 placeholder="you@email.com"
             )
             senha = st.text_input(
-                "Password",
+                "Senha",
                 type="password",
                 key="entrar_senha",
-                placeholder="Your password"
+                placeholder="Sua senha"
             )
             enviado = st.form_submit_button(
-                "Sign in",
+                "Entrar",
                 use_container_width=True
             )
 
         # O botão vem logo abaixo do formulário, antes de qualquer
         # mensagem de erro, para sempre aparecer na tela.
         st.button(
-            "Forgot your password?",
+            "Esqueci minha senha",
             key="esqueci",
             on_click=comecar_recuperacao
         )
@@ -2301,19 +2301,19 @@ def formulario_login():
                 placeholder="you@email.com"
             )
             senha_nova = st.text_input(
-                f"Password (at least {MIN_PASSWORD_CHARS} characters)",
+                f"Senha (mínimo de {MIN_PASSWORD_CHARS} caracteres)",
                 type="password",
                 key="criar_senha",
-                placeholder="Choose a password"
+                placeholder="Escolha uma senha"
             )
             senha_confirma = st.text_input(
-                "Repeat the password",
+                "Confirme a senha",
                 type="password",
                 key="criar_confirma",
-                placeholder="Type it again"
+                placeholder="Digite novamente"
             )
             criado = st.form_submit_button(
-                "Create account",
+                "Criar conta grátis",
                 use_container_width=True
             )
 
@@ -2325,13 +2325,13 @@ def formulario_login():
     # token ao Python e então autentica o mesmo usuário no Supabase.
     if GOOGLE_OAUTH is not None:
         st.markdown(
-            '<div class="or-divider"><span>or</span></div>',
+            '<div class="or-divider"><span>ou</span></div>',
             unsafe_allow_html=True
         )
 
         st.markdown(
             '<div class="google-fake">' + GOOGLE_ICON_SVG
-            + '<span>Continue with Google</span></div>',
+            + '<span>Continuar com Google</span></div>',
             unsafe_allow_html=True
         )
 
@@ -2341,69 +2341,107 @@ def formulario_login():
             autenticar_com_google(resultado_google)
 
 
-def tela_login():
-    """Tela de entrada: proposta do produto à esquerda, formulário à direita."""
+# A demonstração é local. Nenhuma resposta chama a API ou consome a cota.
+CENARIOS = {
+    "Viagem": (
+        "No hotel", "Good evening! How can I help you?",
+        ("I have a reservation under Silva.", "I have a reserve under Silva."),
+        0, "Para uma reserva de hotel, use “reservation”. A expressão “under Silva” indica o nome da reserva.",
+        "Of course. Could I see your ID, please?",
+        "Fazer check-in em inglês", "Act as a hotel receptionist. Help me check in, ask about breakfast and request a late checkout."
+    ),
+    "Trabalho": (
+        "Na entrevista", "How long have you worked here?",
+        ("I work here since 2022.", "I’ve worked here since 2022."),
+        1, "O trabalho começou no passado e continua hoje. Use “I’ve worked” com “since” e o ano de início.",
+        "What do you enjoy most about your role?",
+        "Treinar uma entrevista", "Interview me about my work experience, a challenge I solved and my next career goal."
+    ),
+    "Dia a dia": (
+        "Entre amigos", "What did you do yesterday?",
+        ("I went to the market.", "I goed to the market."),
+        0, "O passado de “go” é “went”. Para contar o que fez ontem, diga “I went to the market”.",
+        "What did you buy there?",
+        "Contar como foi o dia", "Be a friend catching up with me. Ask about yesterday, where I went and what happened there."
+    )
+}
 
-    col_texto, col_form = st.columns([1.05, 1], gap="large")
 
-    with col_texto:
-        st.markdown("""
-<div class="login-eyebrow">YOUR ENGLISH JOURNEY</div>
-
-<div class="login-title">Speak English<br>with <em>confidence.</em></div>
-
-<p class="login-lead">
-    Practice real conversations with a patient tutor that
-    adapts to your level and corrects you as you go.
-</p>
-
-<div class="benefit">
-    <div class="benefit-icon">1</div>
-    <div>
-        <div class="benefit-title">Talk, don't just study</div>
-        <div class="benefit-text">Type or record your voice on any topic you like.</div>
-    </div>
-</div>
-
-<div class="benefit">
-    <div class="benefit-icon">2</div>
-    <div>
-        <div class="benefit-title">One clear correction at a time</div>
-        <div class="benefit-text">A Golden Tip after each reply, never a long lecture.</div>
-    </div>
-</div>
-
-<div class="benefit">
-    <div class="benefit-icon">3</div>
-    <div>
-        <div class="benefit-title">Free to start</div>
-        <div class="benefit-text">Create an account and practice today. No card needed.</div>
-    </div>
-</div>
-
-<div class="preview-card">
-    <div class="preview-label">A QUICK LOOK</div>
-    <div class="preview-user">I goed to the market yesterday.</div>
-    <div class="preview-tutor">
-        Sounds like a nice day! What did you buy at the market?
-    </div>
-    <div class="preview-tip">
-        <b>GOLDEN TIP</b><br>
-        Say <strong>went</strong>, not "goed". The verb "go" is irregular:
-        go, went, gone.
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-    with col_form:
-        formulario_login()
-
+def demonstracao():
+    st.markdown('<div class="login-eyebrow">EXPERIMENTE SEM CADASTRO</div>', unsafe_allow_html=True)
+    tema = st.radio("Cenário", list(CENARIOS), horizontal=True,
+                    label_visibility="collapsed", key="demo_tema")
+    st.session_state.tema_sugerido = tema
+    local, pergunta, opcoes, certa, explicacao, proxima, _, _ = CENARIOS[tema]
+    st.markdown(f'<div class="sa-scene"><small>{local}</small><strong>{pergunta}</strong></div>',
+                unsafe_allow_html=True)
+    st.caption("Escolha a resposta mais natural.")
+    for i, frase in enumerate(opcoes):
+        if st.button(frase, key=f"demo_{tema}_{i}", use_container_width=True):
+            st.session_state.demo_resultado = (tema, i)
+    resultado = st.session_state.get("demo_resultado")
+    if resultado and resultado[0] == tema:
+        titulo = "Muito bem!" if resultado[1] == certa else "Experimente assim"
         st.markdown(
-            '<div class="login-note">'
-            'Your progress stays saved to your account.'
-            '</div>',
+            f'<div class="sa-tip"><b>{titulo} · {opcoes[certa]}</b>'
+            f'<p>{explicacao}</p><small>O tutor continua</small><strong>{proxima}</strong></div>',
             unsafe_allow_html=True
         )
+        st.caption("Entre para praticar esse cenário com suas próprias palavras.")
+
+
+def oferta_pro(recolher=False):
+    """Exibe somente uma oferta definida pelo responsável pelo produto."""
+    from urllib.parse import urlsplit
+    url = str(st.secrets.get("SPEAKER_PRO_URL", "")).strip()
+    resumo = str(st.secrets.get("SPEAKER_PRO_OFFER", "")).strip()
+    try:
+        partes = urlsplit(url)
+        if partes.scheme != "https" or not partes.hostname or partes.username or not resumo:
+            return
+    except ValueError:
+        return
+    area = st.expander("Conheça o Speaker AI Pro") if recolher else st.container(border=True)
+    with area:
+        st.markdown("**Speaker AI Pro**")
+        st.text(resumo)
+        st.link_button("Conhecer o plano Pro", url, use_container_width=True)
+
+
+def tela_login():
+    if st.session_state.get("recuperacao"):
+        formulario_recuperacao()
+        return
+    st.markdown("""
+<style>
+.sa-scene,.sa-tip {background:linear-gradient(120deg,#1b2b43,#172033);
+border:1px solid #ffffff20;border-radius:18px;padding:20px;margin:4px 0 8px}
+.sa-scene small,.sa-tip small {display:block;color:#e2c17c;font-weight:600;margin-bottom:7px}
+.sa-scene strong,.sa-tip strong {display:block;color:#f6f7fb;font-size:1.12rem;line-height:1.45}
+.sa-tip {border-left:3px solid #c9a24b}
+.sa-tip p {color:#cbd5e1;margin:9px 0 15px}
+.sa-tip b {color:#f0cf88}
+.sa-intro {max-width:680px;margin:0 auto 26px;text-align:center}
+.sa-intro h1 {font-size:clamp(2rem,5vw,3.35rem)!important;letter-spacing:-.04em;line-height:1.08;color:#f8fafc;padding:0 0 14px}
+.sa-intro em {font-style:normal;color:#e2c17c}
+.sa-intro p {color:#c4ccda;line-height:1.6;font-size:1.05rem}
+</style>
+<div class="sa-intro"><h1>Pratique hoje o inglês que vai <em>usar amanhã.</em></h1>
+<p>Ensaie uma entrevista, peça ajuda em uma viagem ou conte como foi seu dia.
+Converse por voz ou texto e leve as correções para o seu caderno de revisão.</p></div>
+""", unsafe_allow_html=True)
+    amostra, conta = st.columns([1.05, 1], gap="large")
+    with amostra:
+        demonstracao()
+    with conta:
+        formulario_login()
+    oferta_pro()
+    with st.expander("Preciso saber meu nível de inglês?"):
+        st.write("Você pode escolher um nível ou fazer o teste de nivelamento depois de entrar. O tutor adapta o vocabulário e as explicações.")
+    with st.expander("Como funciona o plano gratuito?"):
+        st.write("Crie sua conta sem cartão. O saldo de mensagens aparece ao entrar e se renova à meia-noite, no horário de Brasília. A demonstração não usa seu saldo.")
+    with st.expander("Preciso usar o microfone?"):
+        st.write("Você pode escrever ou gravar sua resposta. Para ouvir o tutor, toque em Listen. As dicas ficam no Notebook para revisão.")
 
 
 def falha_ao_carregar_conta():
@@ -2573,6 +2611,9 @@ def desenhar_barra_conta(uso):
             use_container_width=True
         )
 
+    if plano == "Free":
+        oferta_pro(recolher=restantes > 0)
+
     aviso = st.session_state.pop("aviso_conta", None)
 
     if aviso:
@@ -2605,6 +2646,15 @@ def gerar_resposta_stream():
             "content": montar_instrucao()
         }
     ]
+
+    if st.session_state.get("guia_ativo"):
+        turnos = sum(m["role"] == "user" for m in st.session_state.messages) - 1
+        if turnos == 3:
+            historico[0]["content"] += (
+                "\nThis is the third student answer. Close the role-play now. "
+                "Give one concrete strength and one reusable English phrase "
+                "from this conversation before any Golden Tip."
+            )
 
     mensagens_recentes = st.session_state.messages[
         -MAX_HISTORY_MESSAGES:
@@ -2668,6 +2718,8 @@ def processar_mensagem(
 
     st.session_state.last_error = None
     st.session_state.rolar = True
+    if exibir:
+        st.session_state.pop("guia_ativo", None)
 
     st.session_state.messages.append(
         {
@@ -3569,7 +3621,7 @@ st.markdown("""
     <div class="brand-logo-box"><svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Speaker AI"><path d="M10 6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-9 7v-7h-3a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" stroke="#C9A24B" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#E2C17C" stroke-width="3" stroke-linecap="round"><path d="M15 21v6"/><path d="M20.5 16v16"/><path d="M26 19v10"/><path d="M31.5 22v4"/></g></svg></div>
     <div>
         <div class="brand-title">Speaker AI</div>
-        <div class="brand-subtitle">PERSONAL LANGUAGE COACH</div>
+        <div class="brand-subtitle">ENGLISH CONVERSATION COACH</div>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -3669,23 +3721,29 @@ if st.session_state.get("pagina") == "Notebook":
 # ==========================================
 
 def desenhar_hero():
-
-    st.markdown("""
-<div class="hero-eyebrow">YOUR ENGLISH JOURNEY</div>
-
-<div class="hero-title">A better way to<br>speak English.</div>
-
-<p class="hero-description">
-    Build confidence through meaningful conversations,
-    thoughtful feedback, and consistent practice.
-</p>
-
-<div class="feature-row">
-    <span class="feature-label">Natural conversation</span>
-    <span class="feature-label">Voice practice</span>
-    <span class="feature-label">Personal feedback</span>
-</div>
-""", unsafe_allow_html=True)
+    temas = list(CENARIOS)
+    inicial = st.session_state.get("tema_sugerido", temas[0])
+    st.markdown('<div class="hero-eyebrow">PRÁTICA GUIADA</div>'
+                '<div class="section-title">O que você quer ensaiar hoje?</div>',
+                unsafe_allow_html=True)
+    tema = st.radio("Objetivo", temas, index=temas.index(inicial) if inicial in temas else 0,
+                    key="objetivo_pratica", horizontal=True, label_visibility="collapsed")
+    st.session_state.tema_sugerido = tema
+    objetivo, pedido = CENARIOS[tema][-2:]
+    nivel = st.session_state.get("nivel") or NIVEL_PADRAO
+    st.markdown(f'<div class="preview-card"><div class="preview-label">{html.escape(nivel)}</div>'
+                f'<div class="preview-tutor">{objetivo}</div>'
+                '<div class="preview-tip">Responda em inglês por voz ou texto. Pratique três respostas para receber uma síntese do tutor.</div></div>',
+                unsafe_allow_html=True)
+    if st.button("Começar prática guiada", key="iniciar_guia", disabled=uso_esgotado(),
+                 use_container_width=True):
+        instrucao = (pedido + " Start the role-play in English now. Ask one short question at a time. "
+                     "After my third answer, recap one strength and one phrase I can reuse. "
+                     "Stay at my current English level.")
+        if processar_mensagem(instrucao, exibir=objetivo):
+            st.session_state.guia_ativo = objetivo
+        st.rerun()
+    st.caption("Iniciar usa uma mensagem do saldo diário. Você também pode escolher outro tema abaixo.")
 
 
 # (nome, descrição curta, pedido enviado ao tutor)
@@ -3904,6 +3962,7 @@ def rolar_para_ultima_mensagem():
 def nova_conversa():
     """Callback do botão: volta ao estado inicial."""
 
+    st.session_state.pop("guia_ativo", None)
     st.session_state.messages = [mensagem_inicial()]
     st.session_state.last_error = None
     st.session_state.pendente = False
@@ -4317,6 +4376,12 @@ conversa_iniciada = len(st.session_state.messages) > 1
 
 if conversa_iniciada:
 
+    if st.session_state.get("guia_ativo"):
+        respostas = sum(m["role"] == "user" for m in st.session_state.messages) - 1
+        st.caption(st.session_state.guia_ativo + " · " + (
+            f"{respostas} de 3 respostas" if respostas < 3 else "Meta atingida · revise suas dicas no Notebook"
+        ))
+        st.progress(min(3, max(0, respostas)) / 3)
     desenhar_conversa()
 
     with st.expander("Change level or topic", expanded=False):
