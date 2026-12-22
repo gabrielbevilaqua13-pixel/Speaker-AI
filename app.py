@@ -1025,108 +1025,37 @@ button[data-baseweb="tab"]:hover p {
     color: var(--gold-soft) !important;
 }
 
-/* ---------- Cartões de tópico ---------- */
-:root { --tc-h: 112px; }
 
-.topic-card {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 14px;
-    row-gap: 2px;
-    align-content: center;
-    height: var(--tc-h);
-    box-sizing: border-box;
-    padding: 0 18px;
-    border-radius: 16px;
-    background: rgba(27, 37, 54, 0.72);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    animation: fx-rise .6s cubic-bezier(.2, .7, .2, 1) backwards;
-    transition: border-color .2s ease, background .2s ease,
-                box-shadow .2s ease, transform .2s ease;
-}
-
-.topic-icon {
-    grid-row: 1 / span 2;
-    align-self: center;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    color: var(--gold-soft);
-    background: rgba(201, 162, 75, 0.12);
-    border: 1px solid rgba(201, 162, 75, 0.28);
-    transition: background .2s ease, color .2s ease;
-}
-
-.topic-icon svg { width: 22px; height: 22px; }
-
-.topic-name {
-    align-self: end;
-    color: #FFFFFF !important;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.25;
-}
-
-.topic-desc {
-    align-self: start;
-    color: var(--text-muted) !important;
-    font-size: 12px;
-    line-height: 1.35;
-}
-
-.topic-card.off { opacity: .45; }
-
-/* O botão real cobre o cartão, invisível */
-[data-testid="stElementContainer"]:has(.topic-card) + [data-testid="stElementContainer"],
-.element-container:has(.topic-card) + .element-container {
-    position: relative;
-    z-index: 2;
-    margin-top: calc(-1 * var(--tc-h) - 1rem) !important;
-    height: var(--tc-h) !important;
-    margin-bottom: 14px !important;
-}
-
-[data-testid="stElementContainer"]:has(.topic-card) + [data-testid="stElementContainer"] button,
-.element-container:has(.topic-card) + .element-container button {
-    opacity: 0 !important;
-    height: var(--tc-h) !important;
-    min-height: var(--tc-h) !important;
-    width: 100% !important;
-    cursor: pointer;
-}
-
-[data-testid="stElementContainer"]:has(.topic-card):has(
-    + [data-testid="stElementContainer"] button:hover:not(:disabled)) .topic-card,
-.element-container:has(.topic-card):has(
-    + .element-container button:hover:not(:disabled)) .topic-card {
-    border-color: rgba(226, 193, 124, 0.55);
-    background: rgba(40, 54, 78, 0.85);
-    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.85),
-                0 0 0 1px rgba(201, 162, 75, 0.10);
-    transform: translateY(-3px);
-}
-
-[data-testid="stElementContainer"]:has(.topic-card):has(
-    + [data-testid="stElementContainer"] button:hover:not(:disabled)) .topic-icon,
-.element-container:has(.topic-card):has(
-    + .element-container button:hover:not(:disabled)) .topic-icon {
-    background: var(--gold);
-    color: #1a1608;
-}
-
-@media (max-width: 600px) {
-    :root { --tc-h: 92px; }
-    .topic-card { padding: 0 14px; grid-template-columns: 34px 1fr; }
-    .topic-icon { width: 34px; height: 34px; }
-}
-
-/* ---------- Teste de nível ---------- */
+.stApp .st-key-sessionbox{
+ background:radial-gradient(ellipse at 98% 5%,#174448 0,transparent 46%),linear-gradient(120deg,#192b44,#101e32);
+ border-color:#34516a!important}
+.st-key-sessionbox .hero-eyebrow{color:#92e9d7!important;font-size:12px;letter-spacing:.14em;margin-bottom:8px}
+.st-key-sessionbox .section-title{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+.st-key-sessionbox .sa-task{display:flex;gap:16px;align-items:center;padding:18px 0 20px}
+.sa-task .sa-symbol{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#faca7814;border:1px solid #faca7840;color:#ffda93}
+.sa-symbol svg{width:26px;height:26px}
+.sa-task b{display:block;font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#fff}
+.sa-task p{margin:4px 0 0;color:#c3d4e5!important;font-size:16px;line-height:1.5}
+.stApp [class*="st-key-scenario_"] button{
+ display:flex;justify-content:start;align-items:center;gap:14px;min-height:104px;text-align:left;
+ border:1px solid #304560!important;background:linear-gradient(115deg,#192b43,#142137)!important;
+ padding:15px!important;border-radius:16px!important;box-shadow:none!important}
+.stApp [class*="st-key-scenario_"] button:hover:not(:disabled){border-color:#77d8c7!important;transform:translateY(-2px)}
+.stApp [class*="st-key-scenario_"] button:before{content:"";flex:none;width:44px;height:44px;border-radius:14px;background:var(--tone) var(--symbol) center/24px 24px no-repeat}
+.stApp [class*="st-key-scenario_"] button p{font-size:14px!important;color:#c0cfe2!important;text-align:left;line-height:1.4;white-space:normal}
+.stApp [class*="st-key-scenario_"] button strong{display:block;color:#fff!important;font-size:17px;margin-bottom:3px}
+.stApp [data-testid="stTabs"] [role=tablist]{gap:18px}
+.stApp [data-testid="stTabs"] [role=tab] p{font-weight:600}
+.stApp .st-key-modes [role=tab] p{font-size:16px!important}
+.stApp .st-key-modes [role=tablist]{margin-bottom:12px}
+.stApp .st-key-modes [role=tab]{min-height:44px}
+.stApp .st-key-modes [data-testid="stTabPanel"]{padding-top:4px}
+@media(max-width:740px){
+.stApp [class*="st-key-scenario_"] button{min-height:78px}
+.stApp .st-key-modes [role=tab] p{font-size:14px!important}
+.stApp .st-key-modes [role=tablist]{gap:12px}
+.sa-task{align-items:flex-start!important;gap:12px!important}.sa-task .sa-symbol{width:40px;height:40px}
+.sa-task b{font-size:18px}.sa-task p{font-size:15px}}
 .test-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1808,6 +1737,19 @@ header[data-testid=stHeader]{pointer-events:none!important}header[data-testid=st
 .stApp [data-testid=stChatInput] textarea{color:#fff!important}
 .stApp [data-testid=stChatInput] textarea::placeholder{color:#c4d1e4!important}
 .stApp a.sa-jump{margin-left:auto;color:#ffda93!important;text-decoration:none;font-weight:600;padding:9px 18px;border:1px solid #846d49;border-radius:12px}#acesso{scroll-margin-top:60px}
+
+.stApp [class*="st-key-scenario_"] button>div{flex:1;min-width:0}
+.stApp [class*="st-key-scenario_"] button{justify-content:flex-start!important}
+.stApp .progress-strip{animation:none;transform:none!important}
+.stApp .week-dot{font-size:12px;letter-spacing:0}
+.stApp .st-key-sessionbox{background:radial-gradient(ellipse at 98% 5%,#174448,transparent 46%),linear-gradient(120deg,#192b44,#101e32)}
+.stApp [data-testid=stMainBlockContainer]{padding-bottom:8rem}
+@media(max-width:680px){
+.stApp .progress-strip{gap:14px;padding:15px}
+.stApp .week{order:3;justify-content:space-between;width:100%;gap:3px}
+.stApp .goal{min-width:98px}
+.stApp .streak-text,.stApp .goal-text{font-size:13px}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -2637,7 +2579,7 @@ def desenhar_progresso(p):
 
     for item in p.get("semana") or []:
         try:
-            letra = date.fromisoformat(str(item["dia"])).strftime("%a")[0]
+            letra = ("Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom")[date.fromisoformat(str(item["dia"])).weekday()]
         except Exception:
             letra = ""
 
@@ -3811,18 +3753,22 @@ if st.session_state.get("pagina") == "Notebook":
 def desenhar_hero():
     temas = list(CENARIOS)
     inicial = st.session_state.get("tema_sugerido", temas[0])
-    st.markdown('<div class="hero-eyebrow">PRÁTICA GUIADA</div>'
-                '<div class="section-title">O que você quer ensaiar hoje?</div>',
+    st.markdown('<div class="hero-eyebrow">CONVERSA EM TRÊS RODADAS</div>'
+                '<div class="section-title">O que você quer praticar hoje?</div>',
                 unsafe_allow_html=True)
     tema = st.radio("Objetivo", temas, index=temas.index(inicial) if inicial in temas else 0,
                     key="objetivo_pratica", horizontal=True, label_visibility="collapsed")
     st.session_state.tema_sugerido = tema
     objetivo, pedido = CENARIOS[tema][-2:]
     nivel = st.session_state.get("nivel") or NIVEL_PADRAO
-    st.markdown(f'<div class="preview-card"><div class="preview-label">{html.escape(nivel)}</div>'
-                f'<div class="preview-tutor">{objetivo}</div>'
-                '<div class="preview-tip">Responda em inglês por voz ou texto. Pratique três respostas para receber uma síntese do tutor.</div></div>',
-                unsafe_allow_html=True)
+    icone = ICONES_TOPICOS[{"Viagem": "Travel", "Trabalho": "Job interview", "Dia a dia": "Daily life"}[tema]]
+    st.markdown(
+        '<div class="sa-task"><div class="sa-symbol" aria-hidden="true">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        f'stroke-linecap="round" stroke-linejoin="round">{icone}</svg></div>'
+        f'<div><b>{objetivo}</b><p>{html.escape(nivel)} · Responda três vezes por voz ou texto para receber um resumo.</p></div></div>',
+        unsafe_allow_html=True
+    )
     if st.button("Começar prática guiada", key="iniciar_guia", disabled=uso_esgotado(),
                  use_container_width=True):
         instrucao = (pedido + " Start the role-play in English now. Ask one short question at a time. "
@@ -3969,58 +3915,31 @@ def desenhar_controles():
             label_visibility="collapsed"
         )
 
-    # ---------- Tópicos ----------
-    st.markdown("""
-<div class="section-title">Outros temas</div>
-<div class="section-description">
-    Escolha um tema para iniciar uma conversa.
-</div>
-""", unsafe_allow_html=True)
 
-    escolhido = None
-    limite_acabou = uso_esgotado()
 
-    for inicio_linha in range(0, len(TOPICOS), 3):
-
-        colunas = st.columns(3, gap="medium")
-
-        for coluna, (nome, dica_curta, pedido) in zip(
-            colunas,
-            TOPICOS[inicio_linha:inicio_linha + 3]
-        ):
+def desenhar_temas():
+    """Botões nativos com ícones, acessíveis também pelo teclado."""
+    cores = [("#8FE5D1", "#163C40"), ("#FFD38B", "#3D3430"), ("#B8BEFF", "#2B3354")]
+    estilos = []
+    for i, (nome, _, _) in enumerate(TOPICOS):
+        cor, fundo = cores[(i + i // 3) % 3]
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+               f'stroke="{cor}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+               f'{ICONES_TOPICOS[nome]}</svg>')
+        imagem = base64.b64encode(svg.encode()).decode()
+        estilos.append(f'.st-key-scenario_{i}{{--tone:{fundo};--symbol:url(data:image/svg+xml;base64,{imagem})}}')
+    st.markdown("<style>" + "".join(estilos) + "</style>", unsafe_allow_html=True)
+    st.markdown('<div class="sa-sub" style="padding-bottom:12px">Escolha um tema para começar. Cada conversa iniciada usa uma mensagem do saldo diário.</div>', unsafe_allow_html=True)
+    for inicio in range(0, len(TOPICOS), 3):
+        for i, coluna in enumerate(st.columns(3, gap="small"), start=inicio):
+            if i >= len(TOPICOS):
+                break
+            nome, descricao, pedido = TOPICOS[i]
             with coluna:
-                icone = ICONES_TOPICOS.get(
-                    nome, ICONES_TOPICOS["Meeting new people"]
-                )
-                desativado = " off" if limite_acabou else ""
-
-                # O cartão é desenhado aqui; o botão real fica invisível
-                # por cima dele e recebe o clique.
-                st.markdown(
-                    f'<div class="topic-card{desativado}">'
-                    '<span class="topic-icon">'
-                    '<svg viewBox="0 0 24 24" fill="none" '
-                    'stroke="currentColor" stroke-width="1.8" '
-                    'stroke-linecap="round" stroke-linejoin="round">'
-                    f'{icone}</svg></span>'
-                    f'<span class="topic-name">{html.escape(nome)}</span>'
-                    f'<span class="topic-desc">{html.escape(dica_curta)}</span>'
-                    '</div>',
-                    unsafe_allow_html=True
-                )
-
-                if st.button(
-                    nome,
-                    key=f"topico_{nome}",
-                    use_container_width=True,
-                    disabled=limite_acabou
-                ):
-                    escolhido = (nome, pedido)
-
-    if escolhido:
-        nome_topico, pedido_topico = escolhido
-        processar_mensagem(pedido_topico, exibir=nome_topico)
-        st.rerun()
+                if st.button(f"**{nome}** {descricao}", key=f"scenario_{i}",
+                             use_container_width=True, disabled=uso_esgotado()):
+                    processar_mensagem(pedido, exibir=nome)
+                    st.rerun()
 
 
 def rolar_para_ultima_mensagem():
@@ -4474,14 +4393,19 @@ if conversa_iniciada:
 
     with st.expander("Ajustar nível, voz e tema", expanded=False):
         desenhar_controles()
+        desenhar_temas()
 
 else:
 
-    with st.container(key="sessionbox"):
-        desenhar_hero()
-    with st.expander("Ajustar nível, voz e tema"):
+    with st.container(key="modes"):
+        guia, assuntos = st.tabs(["Prática guiada", "Temas de conversa"])
+        with guia, st.container(key="sessionbox"):
+            desenhar_hero()
+        with assuntos:
+            desenhar_temas()
+    with st.expander("Ajustar nível e voz"):
         desenhar_controles()
-    st.caption("Prefere uma conversa livre? Escreva ou grave sua mensagem em inglês na barra abaixo.")
+
 
     if st.session_state.topo:
         st.session_state.topo = False
