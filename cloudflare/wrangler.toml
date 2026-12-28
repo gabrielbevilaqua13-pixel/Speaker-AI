@@ -4,7 +4,7 @@ compatibility_date = "2026-12-28"
 workers_dev = true
 
 [vars]
-SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"
+SUPABASE_URL = "https://ufrgmsydwjbzsuffmdyw.supabase.co"
 
 [assets]
 directory = "./public"
