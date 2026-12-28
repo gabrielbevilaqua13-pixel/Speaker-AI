@@ -11,11 +11,8 @@ This directory contains a separate browser-based implementation of Speaker AI. T
 
 ## Configure before deploying
 
-1. In `public/app.js`, replace:
-   - `https://YOUR_PROJECT.supabase.co` with the existing Supabase Project URL.
-   - `YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY` with the project's publishable/anon key.
-2. In `wrangler.toml`, replace `https://YOUR_PROJECT.supabase.co` in `SUPABASE_URL`.
-3. Install Wrangler and authenticate:
+1. The existing Supabase project URL and its publishable key are already configured in `public/app.js` and `wrangler.toml`.
+2. Install Wrangler and authenticate:
    ```bash
    npm install --save-dev wrangler
    npx wrangler login
