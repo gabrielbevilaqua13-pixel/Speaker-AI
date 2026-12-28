@@ -156,7 +156,11 @@ export default {
     try {
       if (request.method === "POST" && url.pathname === "/api/chat") return await handleChat(request, env, token);
       if (request.method === "POST" && url.pathname === "/api/transcribe") return await handleTranscribe(request, env, token);
-      if (request.method === "POST" && url.pathname === "/api/tts") return await handleTts(request, env);
+      if (request.method === "POST" && url.pathname === "/api/tts") {
+        const rate = await env.TTS_RATE_LIMITER.limit({ key: user.id });
+        if (!rate.success) return json({ error: "TTS_RATE_LIMIT", message: "Audio limit reached. Please wait a minute before trying again." }, 429);
+        return await handleTts(request, env);
+      }
       if (request.method === "POST" && url.pathname === "/api/level") return await handleLevel(request, env);
       return json({ error: "Not found." }, 404);
     } catch (error) {
