@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1221">
+  <meta name="description" content="Pratique inglês por voz ou texto com seu tutor de inteligência artificial.">
+  <title>Speaker AI — Practice with purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-9 7v-7h-3a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><g stroke="#E2C17C" stroke-width="3" stroke-linecap="round"><path d="M15 21v6M20.5 16v16M26 19v10M31.5 22v4"/></g></svg></div>
+      <div class="brand-name">Speaker AI</div>
+      <span class="brand-tag">PRACTICE WITH PURPOSE</span>
+      <button id="signout" class="quiet hidden">Sair</button>
+    </header>
+    <div id="notice" class="notice hidden" role="status"></div>
+    <section id="loading" class="panel loading"><span class="spinner"></span><p>Preparando seu espaço de prática…</p></section>
+    <section id="login-view" class="hidden">
+      <div class="hero">
+        <div><span class="eyebrow">ENGLISH, EVERY DAY</span><h1>Inglês para <em>conversas reais.</em></h1><p>Pratique por voz ou texto com um tutor de IA. Receba correções durante a conversa e revise suas dicas no Caderno.</p></div>
+        <div class="wave" aria-hidden="true"><i style="--h:6%"></i><i style="--h:12%"></i><i style="--h:21%"></i><i style="--h:15%"></i><i style="--h:9%"></i><i style="--h:20%"></i><i style="--h:43%"></i><i style="--h:65%"></i><i style="--h:46%"></i><i style="--h:25%"></i><i style="--h:12%"></i><i style="--h:19%"></i><i style="--h:41%"></i><i style="--h:73%"></i><i style="--h:95%"></i><i style="--h:70%"></i><i style="--h:42%"></i><i style="--h:21%"></i><i style="--h:12%"></i><i style="--h:30%"></i><i style="--h:54%"></i><i style="--h:71%"></i><i style="--h:45%"></i><i style="--h:23%"></i><i style="--h:13%"></i><i style="--h:21%"></i><i style="--h:35%"></i><i style="--h:19%"></i><i style="--h:10%"></i><i style="--h:6%"></i></div>
+      </div>
+      <div class="login-grid">
+        <article class="panel demo">
+          <div class="section-kicker">EXPERIMENTE SEM CADASTRO</div><h2>Uma pequena amostra</h2><p class="muted">Escolha uma situação e veja como o tutor ajuda.</p>
+          <div class="demo-tabs" id="demo-tabs"><button class="active" data-demo="Viagem">Viagem</button><button data-demo="Trabalho">Trabalho</button><button data-demo="Dia a dia">Dia a dia</button></div>
+          <div class="demo-scene"><span id="demo-location">No hotel</span><strong id="demo-question">Good evening! How can I help you?</strong></div>
+          <p class="muted small">Escolha a resposta mais natural.</p>
+          <div id="demo-options" class="stack"></div><div id="demo-result" class="demo-result hidden"></div>
+        </article>
+        <article class="panel access" id="access-panel">
+          <div class="section-kicker">SUA CONTA</div><h2 id="auth-title">Boas-vindas</h2><p class="muted" id="auth-subtitle">Entre ou crie uma conta para praticar.</p>
+          <div id="auth-tabs" class="auth-tabs"><button class="active" data-auth="login">Entrar</button><button data-auth="signup">Criar conta grátis</button></div>
+          <form id="login-form" class="stack"><label>Email<input name="email" type="email" placeholder="you@email.com" autocomplete="email" required></label><label>Senha<input name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required></label><button class="primary" type="submit">Entrar</button></form>
+          <button id="forgot" class="link-button">Esqueci minha senha</button>
+          <form id="signup-form" class="stack hidden"><label>Email<input name="email" type="email" placeholder="you@email.com" autocomplete="email" required></label><label>Senha (mínimo de 8 caracteres)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirme a senha<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button class="primary" type="submit">Criar conta grátis</button></form>
+          <form id="reset-form" class="stack hidden"><p class="muted">Informe seu e-mail para receber o código de recuperação.</p><label>Email<input name="email" type="email" required></label><button class="primary" type="submit">Enviar código</button><button type="button" id="back-login" class="link-button">Voltar ao login</button></form>
+          <form id="new-password-form" class="stack hidden"><p class="muted">Digite o código recebido por e-mail e escolha uma nova senha.</p><label>Código<input name="code" inputmode="numeric" required></label><label>Nova senha<input name="password" type="password" minlength="8" required></label><label>Repita a senha<input name="confirm" type="password" minlength="8" required></label><button class="primary" type="submit">Redefinir senha</button></form>
+          <div class="or"><span>ou</span></div><button id="google-login" class="google-button"><b>G</b> Continuar com Google</button>
+          <p class="fineprint">A demonstração não consome seu saldo. O plano gratuito não exige cartão.</p>
+        </article>
+      </div>
+      <div class="faq"><h3>Dúvidas frequentes</h3><details><summary>Preciso saber meu nível de inglês?</summary><p>Não. Você pode escolher um nível ou fazer o teste de nivelamento depois de entrar. O tutor adapta o vocabulário e as explicações.</p></details><details><summary>Como funciona o plano gratuito?</summary><p>O saldo de mensagens aparece ao entrar e se renova à meia-noite, no horário de Brasília. A demonstração não usa seu saldo.</p></details><details><summary>Preciso usar o microfone?</summary><p>Não. Você pode escrever ou gravar sua resposta. Para ouvir o tutor, toque em Ouvir.</p></details></div>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="account-strip">
+        <div><span class="muted small">CONECTADO COMO</span><strong id="account-email"></strong><span id="account-balance" class="gold small"></span></div>
+        <div class="level-select"><label for="level">Nível</label><select id="level"><option value="Beginner">Beginner · A1–A2</option><option value="Intermediate">Intermediate · B1–B2</option><option value="Advanced">Advanced · C1–C2</option></select></div>
+      </div>
+      <nav class="main-nav"><button data-page="Practice" class="active">Início</button><button data-page="Notebook">Caderno</button><button data-page="Test">Meu nível</button><button id="voice-settings">Voz: feminina</button></nav>
+      <div id="practice-page">
+        <div id="home-panel">
+          <div class="studio-head"><div><h1>Vamos conversar?</h1><p id="balance-home" class="muted"></p></div></div>
+          <div id="progress-strip" class="progress-strip hidden"></div>
+          <div id="resume-wrap" class="hidden"><button id="resume-chat" class="resume-card"></button><p class="muted small">Iniciar outra conversa substitui a atual. Suas dicas ficam no Caderno.</p></div>
+          <div class="choice-grid"><button id="free-chat" class="choice-card choice-free"><span class="choice-icon">↗</span><span><strong>Conversa livre</strong><small>Fale ou escreva sobre qualquer assunto.</small></span></button><button id="guided-open" class="choice-card"><span class="choice-icon">⌁</span><span><strong>Prática guiada</strong><small>Ensaie uma situação em três rodadas.</small></span></button></div>
+          <div class="topic-section"><h2>Conversar por tema</h2><p class="muted">Escolha um cartão para o tutor fazer a primeira pergunta. Isso usa uma mensagem.</p><div id="topic-grid" class="topic-grid"></div></div>
+        </div>
+        <div id="guided-panel" class="hidden"><button class="back-button" id="guided-back">← Voltar ao início</button><h1>Prática guiada</h1><p class="muted">Escolha uma situação. Após três respostas, o tutor destaca um ponto forte e uma frase para usar de novo.</p><div id="guided-list" class="guided-list"></div></div>
+        <div id="chat-panel" class="hidden"><div class="chat-top"><button id="chat-back" class="back-button">← Início</button><button id="new-chat" class="quiet">＋ Nova conversa</button></div><h1 id="chat-title">Conversa livre</h1><p class="muted">Responda em inglês por voz ou texto. Suas correções ficam no Caderno.</p><div id="guided-progress" class="guided-progress hidden"></div><div id="messages" class="messages"></div><form id="chat-form" class="composer"><textarea id="message-input" rows="1" maxlength="1500" placeholder="Fale ou escreva em inglês…"></textarea><div class="composer-actions"><button type="button" id="record-audio" class="mic-button" title="Gravar áudio">◉</button><span id="record-status" class="muted small"></span><button type="submit" class="send-button">Enviar ↑</button></div></form></div>
+      </div>
+      <div id="notebook-page" class="hidden"><h1>Seu Caderno</h1><p class="muted">Cada Golden Tip recebido é salvo aqui. Revise e pratique os pontos que ainda causam dificuldade.</p><div id="notebook-content"></div></div>
+      <div id="test-page" class="hidden"><div id="test-content"></div></div>
+    </section>
+    <footer class="footer">SPEAKER AI · PRACTICE WITH PURPOSE</footer>
+  </main>
+</body>
+</html>
