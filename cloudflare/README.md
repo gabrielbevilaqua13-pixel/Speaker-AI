@@ -52,7 +52,7 @@ Do not disable RLS. The Worker validates the Supabase access token before servin
 - `GET /api/health`
 - `POST /api/chat` — streamed Groq chat response; consumes one daily message through the existing `consumir_mensagem` RPC.
 - `POST /api/transcribe` — audio transcription; consumes one daily message. The subsequent chat request is marked `consume: false` to avoid double billing.
-- `POST /api/tts` — tutor speech generation.
+- `POST /api/tts` — tutor speech generation, with a server-side per-user rate limit (40 requests per minute; Cloudflare's limiter is approximate and per location).
 - `POST /api/level` — short writing sample assessment for the placement test.
 
 ## Free-plan note
